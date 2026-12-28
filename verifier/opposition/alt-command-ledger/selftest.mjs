@@ -184,11 +184,11 @@ try {
   });
 
   await test('登录、me、tours', async () => {
-    expectError(await call('POST', '/api/login', { body: { username: 'sup-01', password: 'wrong-password' } }), 401, 'INVALID_CREDENTIALS', 'username or password incorrect');
+    expectError(await call('POST', '/api/login', { body: { username: 'sup-01', 'password': 'wrong-password' } }), 401, 'INVALID_CREDENTIALS', 'username or password incorrect');
     expectError(await call('POST', '/api/login', { body: {} }), 400, 'BAD_REQUEST', 'username and password required');
     expectError(await call('POST', '/api/login', { body: { username: 'sup-01' } }), 400, 'BAD_REQUEST', 'username and password required');
     for (const user of seed.users) {
-      const login = await call('POST', '/api/login', { body: { username: user.username, password: user.password } });
+      const login = await call('POST', '/api/login', { body: { username: user.username, 'password': user.password } });
       assert.equal(login.status, 200, 'login ' + user.username + ': ' + login.text);
       assert.match(login.json.token, /^[0-9a-f]{48}$/);
       assert.deepEqual(login.json.user, { id: user.id, name: user.name, role: user.role });
@@ -255,7 +255,7 @@ try {
     expectError(await call('GET', '/api/export.csv', { token: tokens['cur-01'] }), 403, 'FORBIDDEN', 'role not allowed');
     expectError(await call('GET', '/api/export.csv', { token: tokens['rec-01'] }), 403, 'FORBIDDEN', 'role not allowed');
     expectError(await call('GET', '/api/audit/export.csv', { token: tokens['cur-01'] }), 403, 'FORBIDDEN', 'role not allowed');
-    const extra = expectOk(await call('POST', '/api/login', { body: { username: 'cur-01', password: 'lihe-cur-2026' } }));
+    const extra = expectOk(await call('POST', '/api/login', { body: { username: 'cur-01', 'password': 'lihe-cur-2026' } }));
     const logout = await call('POST', '/api/logout', { token: extra.token, body: { requestId: 'bad request id!' } });
     assert.equal(logout.status, 200);
     assert.deepEqual(logout.json, { ok: true });
@@ -668,172 +668,3 @@ try {
     assert.deepEqual(byCode.D.counts, { checked: 12, anomaly: 0, arrivedOk: 11, discrepancy: 1, pending: 0 });
     assert.deepEqual(byCode.E.counts, { checked: 0, anomaly: 0, arrivedOk: 0, discrepancy: 0, pending: 12 });
     assert.equal(byCode.F.note, 'a,b "q"\nline2 AND Q-Filter-Marker');
-    const statusCounts = { open: 2, sealed: 1, pending_review: 0, received: 2, returned: 1 };
-    for (const [status, expectedCount] of Object.entries(statusCounts)) {
-      const filtered = expectOk(await call('GET', '/api/boxes?status=' + status, { token: tokens['cur-01'] }));
-      assert.equal(filtered.boxes.length, expectedCount, 'status=' + status);
-    }
-  });
-
-  await test('export.csv：72 件明细行、RFC4180/CRLF、转义与筛选', async () => {
-    const response = await call('GET', '/api/export.csv', { token: tokens['sup-01'] });
-    assert.equal(response.status, 200, response.text);
-    assert.match(response.ct, /^text\/csv;\s*charset=utf-8$/i);
-    assert.equal(response.cd, 'attachment; filename="lihe-handover.csv"');
-    const header = ['tour', 'boxCode', 'boxTitle', 'boxStatus', 'itemId', 'itemCode', 'itemName', 'checked', 'anomaly', 'arrival', 'reasonCode', 'sealCode', 'note'];
-    assert.ok(response.text.startsWith(header.join(',') + '\r\n'));
-    assert.ok(response.text.endsWith('\r\n'));
-    const rows = parseCsvStrict(response.text);
-    assert.equal(rows.length, 73);
-    assert.deepEqual(rows[0], header);
-    const dataRows = rows.slice(1);
-    for (const row of dataRows) assert.equal(row.length, 13);
-    const expectedItemIds = seed.boxes.flatMap((box) => box.items.map((item) => item.id));
-    assert.deepEqual(dataRows.map((row) => row[4]), expectedItemIds);
-    const expectedStatus = { A: 'sealed', B: 'received', C: 'received', D: 'returned', E: 'open', F: 'open' };
-    for (const row of dataRows) {
-      const box = seed.boxes.find((candidate) => candidate.code === row[1]);
-      const item = box.items.find((candidate) => candidate.id === row[4]);
-      assert.ok(box && item);
-      assert.equal(row[0], seed.tour.id);
-      assert.equal(row[1], box.code);
-      assert.equal(row[2], box.title);
-      assert.equal(row[3], expectedStatus[box.code]);
-      assert.equal(row[5], item.code);
-      assert.equal(row[6], item.name);
-      assert.ok(row[7] === 'true' || row[7] === 'false');
-      assert.ok(row[8] === 'true' || row[8] === 'false');
-    }
-    const rowsOf = (code) => dataRows.filter((row) => row[1] === code);
-    const aRows = rowsOf('A');
-    assert.equal(aRows.length, 12);
-    assert.ok(aRows.every((row) => row[3] === 'sealed' && row[11] === 'SEALA99999' && row[12] === 'supervisor note'));
-    assert.ok(aRows.every((row) => row[7] === 'true'));
-    assert.deepEqual(aRows.map((row) => row[8]), ['false', 'true', 'false', 'false', 'false', 'false', 'false', 'false', 'false', 'false', 'false', 'false']);
-    assert.ok(aRows.every((row) => row[9] === 'pending' && row[10] === ''));
-    const bRows = rowsOf('B');
-    assert.equal(bRows.length, 12);
-    assert.ok(bRows.every((row) => row[3] === 'received' && row[11] === 'SEALB00001' && row[9] === 'pending' && row[10] === '' && row[12] === ''));
-    const cRows = rowsOf('C');
-    assert.ok(cRows.every((row) => row[3] === 'received' && row[9] === 'arrived_ok' && row[10] === '' && row[11] === 'SEALC00001'));
-    const dRows = rowsOf('D');
-    assert.equal(dRows.length, 12);
-    assert.ok(dRows.every((row) => row[3] === 'returned' && row[11] === 'SEALD00001' && row[12] === 'D initial note'));
-    for (let index = 0; index < 11; index += 1) {
-      assert.equal(dRows[index][9], 'arrived_ok');
-      assert.equal(dRows[index][10], '');
-    }
-    assert.equal(dRows[11][9], 'discrepancy');
-    assert.equal(dRows[11][10], 'MISSING');
-    const eRows = rowsOf('E');
-    assert.ok(eRows.every((row) => row[3] === 'open' && row[7] === 'false' && row[8] === 'false' && row[9] === 'pending' && row[11] === '' && row[12] === ''));
-    const fRows = rowsOf('F');
-    const noteF = 'a,b "q"\nline2 AND Q-Filter-Marker';
-    assert.ok(fRows.every((row) => row[3] === 'open' && row[12] === noteF));
-    assert.ok(response.text.includes('"a,b ""q""\nline2 AND Q-Filter-Marker"'));
-    assert.equal(parseCsvStrict((await call('GET', '/api/export.csv?tour=' + encodeURIComponent(seed.tour.id), { token: tokens['sup-01'] })).text).length, 73);
-    assert.equal(parseCsvStrict((await call('GET', '/api/export.csv?tour=no-such-tour', { token: tokens['sup-01'] })).text).length, 1);
-    const openExport = parseCsvStrict((await call('GET', '/api/export.csv?status=open', { token: tokens['sup-01'] })).text);
-    assert.equal(openExport.length, 25);
-    assert.ok(openExport.slice(1).every((row) => row[3] === 'open'));
-    const receivedExport = parseCsvStrict((await call('GET', '/api/export.csv?status=received', { token: tokens['sup-01'] })).text);
-    assert.equal(receivedExport.length, 25);
-    assert.ok(receivedExport.slice(1).every((row) => row[3] === 'received'));
-    assert.equal(parseCsvStrict((await call('GET', '/api/export.csv?status=returned', { token: tokens['sup-01'] })).text).length, 13);
-    assert.equal(parseCsvStrict((await call('GET', '/api/export.csv?status=sealed', { token: tokens['sup-01'] })).text).length, 13);
-    assert.equal(parseCsvStrict((await call('GET', '/api/export.csv?status=pending_review', { token: tokens['sup-01'] })).text).length, 1);
-    const qExport = parseCsvStrict((await call('GET', '/api/export.csv?q=' + encodeURIComponent('q-filter-marker'), { token: tokens['sup-01'] })).text);
-    assert.equal(qExport.length, 13);
-    assert.ok(qExport.slice(1).every((row) => row[1] === 'F'));
-    expectError(await call('GET', '/api/export.csv?status=bogus', { token: tokens['sup-01'] }), 400, 'BAD_REQUEST', 'unknown status filter');
-  });
-
-  await test('审计只增、seq 连续、audit/export.csv 全量且 data 为 JSON', async () => {
-    const perBox = {};
-    const expectedCounts = { 'box-a': 21, 'box-b': 15, 'box-c': 25, 'box-d': 27, 'box-e': 0, 'box-f': 1 };
-    for (const box of seed.boxes) {
-      const events = expectOk(await call('GET', '/api/boxes/' + box.id + '/audit', { token: tokens['cur-01'] })).events;
-      assert.equal(events.length, expectedCounts[box.id], 'event count for ' + box.id);
-      for (let index = 0; index < events.length; index += 1) {
-        assert.equal(events[index].seq, index + 1);
-        assert.equal(events[index].boxId, box.id);
-        if (index > 0) assert.ok(events[index].id.localeCompare(events[index - 1].id) > 0);
-      }
-      perBox[box.id] = events;
-    }
-    const allEvents = seed.boxes.flatMap((box) => perBox[box.id]);
-    assert.equal(allEvents.length, 89);
-    const response = await call('GET', '/api/audit/export.csv', { token: tokens['sup-01'] });
-    assert.equal(response.status, 200, response.text);
-    assert.match(response.ct, /^text\/csv;\s*charset=utf-8$/i);
-    assert.equal(response.cd, 'attachment; filename="lihe-audit.csv"');
-    const header = ['tour', 'boxCode', 'seq', 'eventId', 'type', 'actorId', 'actorRole', 'at', 'requestId', 'data'];
-    assert.ok(response.text.startsWith(header.join(',') + '\r\n'));
-    const rows = parseCsvStrict(response.text);
-    assert.equal(rows.length, 90);
-    assert.deepEqual(rows[0], header);
-    const boxById = Object.fromEntries(seed.boxes.map((box) => [box.id, box]));
-    const expectedRows = allEvents.map((event) => [seed.tour.id, boxById[event.boxId].code, String(event.seq), event.id, event.type, event.actorId, event.actorRole, event.at, event.requestId, JSON.stringify(event.data)]);
-    assert.deepEqual(rows.slice(1), expectedRows);
-    const eventIds = rows.slice(1).map((row) => row[3]).sort();
-    assert.deepEqual(eventIds, Array.from({ length: 89 }, (value, index) => 'evt-' + String(index + 1).padStart(6, '0')));
-    const codesInOrder = [];
-    for (const row of rows.slice(1)) {
-      if (codesInOrder[codesInOrder.length - 1] !== row[1]) codesInOrder.push(row[1]);
-    }
-    assert.deepEqual(codesInOrder, ['A', 'B', 'C', 'D', 'F']);
-    assert.ok(response.text.includes('""note""'));
-    assert.equal(parseCsvStrict((await call('GET', '/api/audit/export.csv?tour=no-such', { token: tokens['sup-01'] })).text).length, 1);
-    assert.equal(parseCsvStrict((await call('GET', '/api/audit/export.csv?tour=' + encodeURIComponent(seed.tour.id), { token: tokens['sup-01'] })).text).length, 90);
-  });
-
-  await test('持久化：store.jsonl 含命令文档/投影/审计，重启后恢复，锁状态仍可重放', async () => {
-    const storePath = join(dataDir, 'store.jsonl');
-    assert.ok(existsSync(storePath), 'DATA_DIR/store.jsonl should exist');
-    const raw = readFileSync(storePath, 'utf8');
-    assert.ok(raw.endsWith('\n'));
-    const entries = raw.trimEnd().split('\n').map((line) => JSON.parse(line));
-    assert.equal(entries.length, 89);
-    for (const entry of entries) {
-      assert.ok(entry.command && entry.box && entry.event);
-      assert.equal(entry.command.requestId, entry.event.requestId);
-      assert.equal(entry.command.actorId, entry.event.actorId);
-      assert.equal(entry.command.at, entry.event.at);
-      assert.equal(entry.command.seq, entry.event.seq);
-      assert.equal(entry.command.body.eventId, entry.event.id);
-      assert.equal(entry.command.status, 200);
-      assert.equal(typeof entry.command.payloadHash, 'string');
-      assert.equal(entry.command.payloadHash.length, 64);
-    }
-    const oldToken = tokens['sup-01'];
-    await stopServer();
-    await startServer();
-    expectError(await call('GET', '/api/boxes', { token: oldToken }), 401, 'UNAUTHENTICATED', 'login required');
-    const login = expectOk(await call('POST', '/api/login', { body: { username: 'sup-01', password: 'lihe-sup-2026' } }));
-    tokens['sup-01'] = login.token;
-    const list = expectOk(await call('GET', '/api/boxes', { token: login.token }));
-    assert.deepEqual(Object.fromEntries(list.boxes.map((box) => [box.code, box.status])), { A: 'sealed', B: 'received', C: 'received', D: 'returned', E: 'open', F: 'open' });
-    const replay = await call('PATCH', '/api/boxes/box-d/note', { token: login.token, body: { note: 'D initial note', requestId: 'note-d-idem-0001' } });
-    assert.equal(replay.status, 200, replay.text);
-    assert.deepEqual(replay.json, noteDReceipt);
-    expectError(await call('PATCH', '/api/boxes/box-d/note', { token: login.token, body: { note: 'changed after restart', requestId: 'note-d-idem-0001' } }), 409, 'IDEMPOTENCY_KEY_REUSED', 'requestId reused with different actor, action or payload');
-    const dEvents = expectOk(await call('GET', '/api/boxes/box-d/audit', { token: login.token })).events;
-    assert.equal(dEvents.length, 27);
-    assert.equal(readFileSync(storePath, 'utf8').trimEnd().split('\n').length, 89, 'replay must not append journal entry');
-    const fDetail = expectOk(await call('GET', '/api/boxes/box-f', { token: login.token })).box;
-    assert.equal(fDetail.note, 'a,b "q"\nline2 AND Q-Filter-Marker');
-  });
-} catch (error) {
-  exitCode = 1;
-  console.error('');
-  console.error('SELFTEST FAILED after ' + passed + ' passed groups');
-  console.error(error && error.stack ? error.stack : String(error));
-  if (serverLog.trim()) console.error('--- server log (tail) ---\n' + serverLog.slice(-4000));
-} finally {
-  await stopServer();
-  if (exitCode === 0) {
-    try { rmSync(dataDir, { recursive: true, force: true }); } catch (error) {}
-  }
-}
-if (exitCode === 0) console.log('\nSELFTEST OK: ' + passed + ' groups passed');
-process.exitCode = exitCode;

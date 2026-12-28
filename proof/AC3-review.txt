@@ -1,11 +1,12 @@
 AC3 验证器设计复核结论（proof/AC3-review.txt）
 
-1. 设计依据：taskbook/TASK.md、CHANGES.md、CONTRACT.md、ACCEPTANCE.md；黑盒 HTTP + Playwright 三视口，不导入参考解服务端源码。
-2. 套件规模：完整运行 52 项检查；追加 300 秒压测后 53 项；rubric 58 条是/否问题逐条映射到检查。
-3. 参考解（gold）：52/52 通过，rubric 58/58 allYes=true，退出码 0（追加 300 秒压测后见 proof/AC3-results.json 的最终版本）。
-4. 旧版（starter）：3/52 通过、49 项失败，退出码 1，证明待解缺陷真实存在且检查可区分。
-5. 反例门禁：REJECT_8/8；N1→G1-authz、N2→G2-idempotent、N3→G3-checklist、N4→G4-server-time、N5→G5-phone-diff-visible、N6→G6-locked-after-seal、N7→G7-no-premature-receive/G8-audit-append、N8→G8-audit-append。
-6. 等价正确实现（命令账本）：52/52 通过，rubric 58/58 allYes=true，退出码 0。
-7. 结论：功能、回归、权限、并发幂等、差异冻结、只增审计、三视口交互、可访问性与性能均有独立可复跑检查；正例通过、旧版与 8 反例被拒、等价实现通过。
-8. 已知限制：验证器与参考解为同一交付代理编写（非第二位工程师）；真实 GCP/Firestore 未部署；性能为本地实测。
-9. 证据：verifier/README.md、verifier/review-independence.md、verifier/rubric.json、proof/AC3-results.json、proof/starter-verifier.json、proof/AC4-opposition.json、proof/AC4-opposition.log、proof/alt-command-ledger-results.json、evidence/perf-soak.json。
+1. 设计依据：taskbook/TASK.md、CHANGES.md、CONTRACT.md、ACCEPTANCE.md；黑盒 HTTP + Playwright 三视口，不导入参考解或初始工程源码。
+2. 套件规模：完整运行 52 项检查；追加 300 秒压测后 53 项；rubric 58 条是/否问题逐条映射到检查。R58（ALL）在实际运行时展开为本次执行的全部检查，压测启用时包含 P02-soak。
+3. 参考解（gold）：53/53 通过（含 P02-soak），rubric 58/58 allYes=true，退出码 0。最终一轮 300 秒压测：30 并发、23,443 请求全部 200、0 个 5xx、P50 342.9ms、P95 664.3ms、P99 1126.5ms、最大 3363ms（阈值 P95 ≤ 1200ms）；首屏 P01 实测 1979ms（阈值 2500ms）。该轮压测与等价实现验证在同机并发运行（不同端口），数值为保守实测；更早的独立一轮为 39,291 请求、P95 350.3ms、首屏 453ms（历史记录见 run-logs）。
+4. 旧版（starter）：3/52 通过、49 项失败，退出码 1，证明待解缺陷真实存在且检查可区分（proof/starter-verifier.json）。
+5. 反例门禁：REJECT_8/8；N1→G1-authz、N2→G2-idempotent、N3→G3-checklist、N4→G4-server-time、N5→G5-phone-diff-visible、N6→G6-locked-after-seal、N7→G7-no-premature-receive/G8-audit-append、N8→G8-audit-append（proof/AC4-opposition.json）。
+6. 等价正确实现（命令账本）：52/52 通过，rubric 58/58 allYes=true，退出码 0（proof/alt-command-ledger-results.json）。
+7. 独立复核：verifier/review-independent-agent.md（另一独立上下文按任务书只读复核，结论“需修正”）；处置见 verifier/review-response.md：删除未接线的 verifier/checks/ 冗余草稿，实际判定体为 verifier/suite.ts + lib/*；补齐 ACCEPTANCE 第 4.1 节的 UI 断言锚点；run.ts 的 ALL 展开纳入 P02，本次 R58 覆盖 53 项。
+8. 结论：功能、回归、权限、并发幂等、差异冻结、只增审计、三视口交互、可访问性与性能均有可复跑的黑盒检查；正例通过、旧版与 8 反例被拒、等价实现通过。
+9. 已知验证边界（如实）：验证器与参考解由同一交付代理编写，独立复核为另一上下文而非第二位人类工程师；真实 GCP/Firestore 未部署；幂等重放与冲突的完整断言以封签路径为主，其余写接口由功能与审计计数覆盖；1024/390/430 视口以布局/触控/可见性检查为主，完整端到端流程在 768 与 360 视口；键盘只验证 Tab 焦点与 Enter 开箱；首屏口径为“预热后登录→app-shell 的 data-ready”；压测写负载为固定幂等封签重放加读请求；SAME_ACCOUNT、非法 JSON 请求体等分支在单角色矩阵下未单独构造。
+10. 证据：verifier/README.md、verifier/review-independence.md、verifier/review-independent-agent.md、verifier/review-response.md、verifier/rubric.json、proof/AC3-results.json、proof/starter-verifier.json、proof/AC4-opposition.json、proof/alt-command-ledger-results.json、evidence/perf-soak.json、evidence/checks/ac-states.log。

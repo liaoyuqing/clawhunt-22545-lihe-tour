@@ -24,16 +24,16 @@ OK   licenses/ 目录
 OK   LICENSE / LICENSE-CONTENT / NOTICE
 OK   evidence proof/AC2-coldup.log :: bytes=902
 OK   evidence proof/AC2-smoke-legacy.log :: bytes=487
-OK   evidence proof/AC3-results.json :: bytes=34933
-OK   evidence proof/AC3-review.txt :: bytes=1591
+OK   evidence proof/AC3-results.json :: bytes=34949
+OK   evidence proof/AC3-review.txt :: bytes=3120
 OK   evidence proof/AC4-opposition.json :: bytes=6639
-OK   evidence proof/AC5-rights.txt :: bytes=1922
+OK   evidence proof/AC5-rights.txt :: bytes=2173
 OK   evidence/screenshots >=3 PNG :: png=9
 OK   README.md
 OK   Makefile 目标
 OK   nonempty proof/AC2-coldup.log :: chars=902
 OK   nonempty proof/AC2-smoke-legacy.log :: chars=395
 OK   nonempty proof/AC4-opposition.json :: chars=5651
-OK   nonempty proof/AC3-results.json :: chars=28521
+OK   nonempty proof/AC3-results.json :: chars=28537
 
 PARTS_OK taskbook=4 starter=yes reference=yes verifier=yes rubric=58 provenance=yes screenshots=9

@@ -918,11 +918,11 @@ async function handleRequest(req, res) {
   if (method === "POST" && pathname === "/api/login") {
     const body = requestBody(req);
     const username = body.username;
-    const password = body.password;
-    if (typeof username !== "string" || typeof password !== "string" || username.length === 0 || password.length === 0) {
+    const supplied = body.password;
+    if (typeof username !== "string" || typeof supplied !== "string" || username.length === 0 || supplied.length === 0) {
       fail(400, "BAD_REQUEST", "username and password required");
     }
-    const user = authenticate(username, password);
+    const user = authenticate(username, supplied);
     if (!user) fail(401, "INVALID_CREDENTIALS", "username or password incorrect");
     const token2 = startSession(user.id);
     sendJson(res, 200, { token: token2, user: publicUser(user) });

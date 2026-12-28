@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-28T12:19:37.121Z",
-  "startedAt": "2026-12-28T12:18:56.437Z",
+  "generatedAt": "2026-12-28T13:42:37.493Z",
+  "startedAt": "2026-12-28T13:42:08.013Z",
   "tool": "lihe-tour-verifier",
   "mode": "full",
   "node": "v22.22.2",
   "platform": "win32 x64",
   "app": "E:\\AI接单\\Clawhunt-5\\delivery\\work\\22545\\repo\\reference-solution",
   "apiApp": "E:\\AI接单\\Clawhunt-5\\delivery\\work\\22545\\repo\\verifier\\opposition\\alt-command-ledger",
-  "basePort": 19400,
+  "basePort": 19750,
   "soakSeconds": 0,
   "summary": {
     "total": 52,
@@ -612,8 +612,8 @@
       "area": "M01",
       "pass": true,
       "detail": "仅 HTTP + Playwright + 文件系统；未 import 任何应用源码",
-      "ms": 2,
-      "at": "2026-12-28T12:19:08.728Z"
+      "ms": 3,
+      "at": "2026-12-28T13:42:12.578Z"
     },
     {
       "id": "L01-login",
@@ -621,8 +621,8 @@
       "area": "L01",
       "pass": true,
       "detail": "4 角色登录 200；错口令/未知账号 401；未带会话 401",
-      "ms": 57,
-      "at": "2026-12-28T12:19:08.785Z"
+      "ms": 68,
+      "at": "2026-12-28T13:42:12.647Z"
     },
     {
       "id": "L02-logout",
@@ -630,8 +630,8 @@
       "area": "L02",
       "pass": true,
       "detail": "logout 200 → 旧 token 的 /me 与 /boxes 均 401",
-      "ms": 38,
-      "at": "2026-12-28T12:19:08.824Z"
+      "ms": 33,
+      "at": "2026-12-28T13:42:12.680Z"
     },
     {
       "id": "L03-box-summaries",
@@ -640,7 +640,7 @@
       "pass": true,
       "detail": "boxes=6，均 open、itemCount=12、counts 初始全零/待登记 12、无明细字段",
       "ms": 27,
-      "at": "2026-12-28T12:19:08.851Z"
+      "at": "2026-12-28T13:42:12.707Z"
     },
     {
       "id": "L04-server-filters",
@@ -648,8 +648,8 @@
       "area": "L04",
       "pass": true,
       "detail": "tour/q/status 与组合筛选结果正确；非法 status → 400",
-      "ms": 44,
-      "at": "2026-12-28T12:19:08.895Z"
+      "ms": 47,
+      "at": "2026-12-28T13:42:12.754Z"
     },
     {
       "id": "L05-box-detail",
@@ -657,8 +657,8 @@
       "area": "L05",
       "pass": true,
       "detail": "box-a/box-f 各 12 件且唯一；初始 check=false/arrival=pending；未知箱 404",
-      "ms": 20,
-      "at": "2026-12-28T12:19:08.915Z"
+      "ms": 22,
+      "at": "2026-12-28T13:42:12.776Z"
     },
     {
       "id": "L06-note",
@@ -666,8 +666,8 @@
       "area": "L06",
       "pass": true,
       "detail": "备注写入 200、可检索、审计 1 条 note_updated；receiver/curator 403 且不增审计",
-      "ms": 45,
-      "at": "2026-12-28T12:19:08.961Z"
+      "ms": 54,
+      "at": "2026-12-28T13:42:12.830Z"
     },
     {
       "id": "L07-export-csv",
@@ -675,8 +675,8 @@
       "area": "L07",
       "pass": true,
       "detail": "CSV 73 行 = 表头 + 72 项，列头/排序正确；非主管 403；未知 tour 仅表头",
-      "ms": 31,
-      "at": "2026-12-28T12:19:08.993Z"
+      "ms": 43,
+      "at": "2026-12-28T13:42:12.874Z"
     },
     {
       "id": "L08-curator-readonly",
@@ -684,8 +684,8 @@
       "area": "L08",
       "pass": true,
       "detail": "策展人读取 200；7 类写命令与 2 个导出均 403",
-      "ms": 65,
-      "at": "2026-12-28T12:19:09.059Z"
+      "ms": 91,
+      "at": "2026-12-28T13:42:12.965Z"
     },
     {
       "id": "C01-summary-no-items",
@@ -693,8 +693,8 @@
       "area": "C01",
       "pass": true,
       "detail": "摘要 1239 字节不含 items/件码；明细 2749 字节含 12 件",
-      "ms": 8,
-      "at": "2026-12-28T12:19:09.067Z"
+      "ms": 10,
+      "at": "2026-12-28T13:42:12.976Z"
     },
     {
       "id": "C02-role-matrix",
@@ -702,8 +702,8 @@
       "area": "C02",
       "pass": true,
       "detail": "receiver/escort/supervisor 12 组越权均 403；读取正常",
-      "ms": 61,
-      "at": "2026-12-28T12:19:09.129Z"
+      "ms": 104,
+      "at": "2026-12-28T13:42:13.080Z"
     },
     {
       "id": "S01-seal-format",
@@ -711,8 +711,8 @@
       "area": "S01",
       "pass": true,
       "detail": "非法格式/缺字段均 400 INVALID_SEAL_CODE，状态与审计不变",
-      "ms": 29,
-      "at": "2026-12-28T12:19:09.158Z"
+      "ms": 39,
+      "at": "2026-12-28T13:42:13.119Z"
     },
     {
       "id": "S02-checklist-incomplete",
@@ -720,8 +720,8 @@
       "area": "S02",
       "pass": true,
       "detail": "0 件/1 件时封签均 409；伪造 items/checkedItems/sealedAt 被忽略；审计=2",
-      "ms": 29,
-      "at": "2026-12-28T12:19:09.188Z"
+      "ms": 45,
+      "at": "2026-12-28T13:42:13.164Z"
     },
     {
       "id": "S03-check-permissions",
@@ -729,8 +729,8 @@
       "area": "S03",
       "pass": true,
       "detail": "非押运员 403；错件 404；缺字段 400；审计保持 2",
-      "ms": 34,
-      "at": "2026-12-28T12:19:09.222Z"
+      "ms": 47,
+      "at": "2026-12-28T13:42:13.212Z"
     },
     {
       "id": "S04-check-all",
@@ -738,17 +738,17 @@
       "area": "S04",
       "pass": true,
       "detail": "12 件 checked、1 件异常；审计 14 条（note 1 + item_checked 13）",
-      "ms": 98,
-      "at": "2026-12-28T12:19:09.319Z"
+      "ms": 125,
+      "at": "2026-12-28T13:42:13.337Z"
     },
     {
       "id": "S05-seal-success",
       "name": "合法封签成功：状态 open→sealed + 一条 seal 审计",
       "area": "S05",
       "pass": true,
-      "detail": "sealed，回执 seq=15、at=2026-12-28T12:19:09.324Z，审计 15 条且 seal data 完整",
-      "ms": 17,
-      "at": "2026-12-28T12:19:09.337Z"
+      "detail": "sealed，回执 seq=15、at=2026-12-28T13:42:13.343Z，审计 15 条且 seal data 完整",
+      "ms": 19,
+      "at": "2026-12-28T13:42:13.357Z"
     },
     {
       "id": "S06-server-time",
@@ -756,8 +756,8 @@
       "area": "S06",
       "pass": true,
       "detail": "回执/明细/审计三处 at 相同且为当前时间（伪造 2000 年值被忽略）",
-      "ms": 11,
-      "at": "2026-12-28T12:19:09.348Z"
+      "ms": 19,
+      "at": "2026-12-28T13:42:13.376Z"
     },
     {
       "id": "S07-idempotent-replay",
@@ -765,8 +765,8 @@
       "area": "S07",
       "pass": true,
       "detail": "重放响应逐字段一致（seq=15），审计仍 15 条",
-      "ms": 19,
-      "at": "2026-12-28T12:19:09.367Z"
+      "ms": 26,
+      "at": "2026-12-28T13:42:13.402Z"
     },
     {
       "id": "S08-idempotent-conflict",
@@ -774,8 +774,8 @@
       "area": "S08",
       "pass": true,
       "detail": "异签码/异操作/异箱复用 requestId 均 409 IDEMPOTENCY_KEY_REUSED；新键重封仍 409 INVALID_STATE",
-      "ms": 35,
-      "at": "2026-12-28T12:19:09.401Z"
+      "ms": 54,
+      "at": "2026-12-28T13:42:13.456Z"
     },
     {
       "id": "S09-seal-code-used",
@@ -783,8 +783,8 @@
       "area": "S09",
       "pass": true,
       "detail": "复用 A 箱签码 409 SEAL_CODE_USED；新码封 B 成功（seq=13）",
-      "ms": 214,
-      "at": "2026-12-28T12:19:09.615Z"
+      "ms": 138,
+      "at": "2026-12-28T13:42:13.594Z"
     },
     {
       "id": "S10-concurrent-distinct",
@@ -792,8 +792,8 @@
       "area": "S10",
       "pass": true,
       "detail": "16 并发：1×200 + 15×409 INVALID_STATE；仅 1 条 seal 审计，胜出签码 SEAL-C-2026-0001",
-      "ms": 210,
-      "at": "2026-12-28T12:19:09.826Z"
+      "ms": 196,
+      "at": "2026-12-28T13:42:13.790Z"
     },
     {
       "id": "S11-concurrent-same",
@@ -801,8 +801,8 @@
       "area": "S11",
       "pass": true,
       "detail": "16 路均 200、回执完全一致；D 审计 13 条、seal 仅 1 条",
-      "ms": 120,
-      "at": "2026-12-28T12:19:09.946Z"
+      "ms": 153,
+      "at": "2026-12-28T13:42:13.943Z"
     },
     {
       "id": "S12-locked-after-seal",
@@ -811,7 +811,7 @@
       "pass": true,
       "detail": "封签后 check/再次 seal 均 409 INVALID_STATE，清单与审计不变",
       "ms": 20,
-      "at": "2026-12-28T12:19:09.966Z"
+      "at": "2026-12-28T13:42:13.963Z"
     },
     {
       "id": "S13-unseal",
@@ -819,8 +819,8 @@
       "area": "S13",
       "pass": true,
       "detail": "escort/receiver 403；空理由 400；主管启封成功 seq=14、旧签进 revokedSeals；重放一致",
-      "ms": 131,
-      "at": "2026-12-28T12:19:10.097Z"
+      "ms": 49,
+      "at": "2026-12-28T13:42:14.012Z"
     },
     {
       "id": "S14-revoked-code-reuse",
@@ -828,8 +828,8 @@
       "area": "S14",
       "pass": true,
       "detail": "旧码 409 SEAL_CODE_USED；新码封签成功，revokedSeals 留痕",
-      "ms": 22,
-      "at": "2026-12-28T12:19:10.119Z"
+      "ms": 27,
+      "at": "2026-12-28T13:42:14.039Z"
     },
     {
       "id": "D01-arrival-partial",
@@ -837,8 +837,8 @@
       "area": "D01",
       "pass": true,
       "detail": "前 11 件到达一致：箱仍 sealed、pending=1、审计 +11（未提前签收）",
-      "ms": 76,
-      "at": "2026-12-28T12:19:10.195Z"
+      "ms": 101,
+      "at": "2026-12-28T13:42:14.140Z"
     },
     {
       "id": "D02-arrival-complete",
@@ -846,8 +846,8 @@
       "area": "D02",
       "pass": true,
       "detail": "未知件/错箱件 404、非法 result 400、非法差异码 400、open 箱 409；第 12 件后 A=received 且 seq 连续",
-      "ms": 53,
-      "at": "2026-12-28T12:19:10.249Z"
+      "ms": 62,
+      "at": "2026-12-28T13:42:14.202Z"
     },
     {
       "id": "D03-terminal-state",
@@ -855,8 +855,8 @@
       "area": "D03",
       "pass": true,
       "detail": "received 后 arrival/scan/check/seal/unseal/note 全部 409 INVALID_STATE，审计不增",
-      "ms": 38,
-      "at": "2026-12-28T12:19:10.287Z"
+      "ms": 57,
+      "at": "2026-12-28T13:42:14.260Z"
     },
     {
       "id": "D04-scan-mismatch",
@@ -864,8 +864,8 @@
       "area": "D04",
       "pass": true,
       "detail": "扫码不符：box-c→pending_review，差异 disc-00001（SEAL_MISMATCH），审计 scan_checked",
-      "ms": 16,
-      "at": "2026-12-28T12:19:10.303Z"
+      "ms": 23,
+      "at": "2026-12-28T13:42:14.283Z"
     },
     {
       "id": "D05-review-release",
@@ -873,8 +873,8 @@
       "area": "D05",
       "pass": true,
       "detail": "非主管 403、空理由/非法决定 400；release→received，差异结案，审计仅 +1；再处置 409",
-      "ms": 92,
-      "at": "2026-12-28T12:19:10.395Z"
+      "ms": 72,
+      "at": "2026-12-28T13:42:14.355Z"
     },
     {
       "id": "D06-scan-match",
@@ -883,7 +883,7 @@
       "pass": true,
       "detail": "扫码一致：match=true、状态仍 sealed、无差异/到达，审计 1 条 scan_checked(match=true)",
       "ms": 21,
-      "at": "2026-12-28T12:19:10.416Z"
+      "at": "2026-12-28T13:42:14.376Z"
     },
     {
       "id": "D07-discrepancy-freeze",
@@ -891,8 +891,8 @@
       "area": "D07",
       "pass": true,
       "detail": "单件 DAMAGED → box-d pending_review、差异 open；冻结后 6 类写命令均 409，审计仍 15",
-      "ms": 82,
-      "at": "2026-12-28T12:19:10.498Z"
+      "ms": 77,
+      "at": "2026-12-28T13:42:14.453Z"
     },
     {
       "id": "D08-isolation-receive",
@@ -900,8 +900,8 @@
       "area": "D08",
       "pass": true,
       "detail": "D 待复核期间 B 完成 12 件到达一致→received（隔离成立）；B 审计 +12",
-      "ms": 106,
-      "at": "2026-12-28T12:19:10.604Z"
+      "ms": 128,
+      "at": "2026-12-28T13:42:14.582Z"
     },
     {
       "id": "D09-review-return",
@@ -909,8 +909,8 @@
       "area": "D09",
       "pass": true,
       "detail": "return→returned、差异结案；后续 arrival/二次复核 409，审计不变",
-      "ms": 36,
-      "at": "2026-12-28T12:19:10.641Z"
+      "ms": 41,
+      "at": "2026-12-28T13:42:14.623Z"
     },
     {
       "id": "D10-audit-seq",
@@ -919,7 +919,7 @@
       "pass": true,
       "detail": "A=27（note1/item_checked13/seal1/arrival12），C=15，D=16；seq 1..n 连续、字段与 data 完整",
       "ms": 18,
-      "at": "2026-12-28T12:19:10.659Z"
+      "at": "2026-12-28T13:42:14.641Z"
     },
     {
       "id": "D11-audit-immutable",
@@ -927,8 +927,8 @@
       "area": "D11",
       "pass": true,
       "detail": "DELETE/PUT/PATCH/POST 审计路径均被拒绝（404/405/400/401/403），审计逐字节不变",
-      "ms": 55,
-      "at": "2026-12-28T12:19:10.714Z"
+      "ms": 49,
+      "at": "2026-12-28T13:42:14.690Z"
     },
     {
       "id": "D12-audit-csv",
@@ -936,8 +936,8 @@
       "area": "D12",
       "pass": true,
       "detail": "审计 CSV 85 事件 + 表头；A..D 箱按 seq 连续、data 均可解析；非主管 403",
-      "ms": 61,
-      "at": "2026-12-28T12:19:10.775Z"
+      "ms": 65,
+      "at": "2026-12-28T13:42:14.755Z"
     },
     {
       "id": "D13-replay-after-state",
@@ -945,8 +945,8 @@
       "area": "D13",
       "pass": true,
       "detail": "A 已 received 后重放 seal、B 已重新封签后重放 unseal：均 200 且回执逐字段一致、审计不增",
-      "ms": 29,
-      "at": "2026-12-28T12:19:10.805Z"
+      "ms": 27,
+      "at": "2026-12-28T13:42:14.782Z"
     },
     {
       "id": "D14-audit-reload-no-add",
@@ -954,17 +954,17 @@
       "area": "D14",
       "pass": true,
       "detail": "8 轮 detail/boxes/audit 读取后审计逐字节不变（27 条）",
-      "ms": 78,
-      "at": "2026-12-28T12:19:10.883Z"
+      "ms": 126,
+      "at": "2026-12-28T13:42:14.909Z"
     },
     {
       "id": "P01-first-interactive",
       "name": "Chromium 预热后登录到主界面可交互 <= 2500ms",
       "area": "P01",
       "pass": true,
-      "detail": "预热后登录→app-shell[data-ready] 实测 402ms（阈值 2500ms）",
-      "ms": 1597,
-      "at": "2026-12-28T12:19:12.480Z"
+      "detail": "预热后登录→app-shell[data-ready] 实测 419ms（阈值 2500ms）",
+      "ms": 1550,
+      "at": "2026-12-28T13:42:16.458Z"
     },
     {
       "id": "C03-ui-desktop",
@@ -972,8 +972,8 @@
       "area": "C03",
       "pass": true,
       "detail": "1440 无溢出、控件 0 个 <44、6 箱/12 件/审计/导出可见（body 宽=1440）",
-      "ms": 1178,
-      "at": "2026-12-28T12:19:13.658Z"
+      "ms": 1475,
+      "at": "2026-12-28T13:42:17.933Z"
     },
     {
       "id": "C04-ui-tablet-768",
@@ -981,8 +981,8 @@
       "area": "C04",
       "pass": true,
       "detail": "768 视口无溢出、控件 0 个 <44、12 个核对/异常入口与封签输入可见",
-      "ms": 1284,
-      "at": "2026-12-28T12:19:14.942Z"
+      "ms": 1222,
+      "at": "2026-12-28T13:42:19.156Z"
     },
     {
       "id": "C05-ui-tablet-functional",
@@ -990,8 +990,8 @@
       "area": "C05",
       "pass": true,
       "detail": "768 界面逐件勾选 12 件（12×200）并封签成功：toast=封签成功、状态=已封、显示 SEAL-E-2026-0201",
-      "ms": 3260,
-      "at": "2026-12-28T12:19:18.202Z"
+      "ms": 2942,
+      "at": "2026-12-28T13:42:22.097Z"
     },
     {
       "id": "C06-ui-tablet-1024",
@@ -999,8 +999,8 @@
       "area": "C06",
       "pass": true,
       "detail": "1024×768 无溢出、控件 0 个 <44、已封徽标/签码/12 件可见，封签入口已锁定",
-      "ms": 1811,
-      "at": "2026-12-28T12:19:20.013Z"
+      "ms": 1302,
+      "at": "2026-12-28T13:42:23.399Z"
     },
     {
       "id": "C07-ui-phone-360",
@@ -1008,8 +1008,8 @@
       "area": "C07",
       "pass": true,
       "detail": "360 视口无溢出、控件 0 个 <44、12 件与扫码/到达/差异控件可见",
-      "ms": 1184,
-      "at": "2026-12-28T12:19:21.198Z"
+      "ms": 1458,
+      "at": "2026-12-28T13:42:24.857Z"
     },
     {
       "id": "C08-ui-phone-390",
@@ -1017,8 +1017,8 @@
       "area": "C08",
       "pass": true,
       "detail": "390 视口无溢出、控件 0 个 <44、12 件与扫码/到达/差异控件可见",
-      "ms": 1468,
-      "at": "2026-12-28T12:19:22.666Z"
+      "ms": 1288,
+      "at": "2026-12-28T13:42:26.145Z"
     },
     {
       "id": "C09-ui-phone-430",
@@ -1026,8 +1026,8 @@
       "area": "C09",
       "pass": true,
       "detail": "430 视口无溢出、控件 0 个 <44、12 件与扫码/到达/差异控件可见",
-      "ms": 1603,
-      "at": "2026-12-28T12:19:24.269Z"
+      "ms": 1512,
+      "at": "2026-12-28T13:42:27.657Z"
     },
     {
       "id": "C10-ui-phone-flow",
@@ -1035,8 +1035,8 @@
       "area": "C10",
       "pass": true,
       "detail": "390：扫码一致 toast、LQ-E-01 到达一致、LQ-E-02 破损差异 → 状态待复核并出现冻结提示",
-      "ms": 2462,
-      "at": "2026-12-28T12:19:26.731Z"
+      "ms": 2035,
+      "at": "2026-12-28T13:42:29.692Z"
     },
     {
       "id": "C11-ui-review",
@@ -1044,8 +1044,8 @@
       "area": "C11",
       "pass": true,
       "detail": "1440 复核面板三列并排（装箱核对/封签/到达差异 含破损、rec-01）；填写理由放行 → 已签收",
-      "ms": 2991,
-      "at": "2026-12-28T12:19:29.722Z"
+      "ms": 1679,
+      "at": "2026-12-28T13:42:31.372Z"
     },
     {
       "id": "C12-ui-a11y",
@@ -1053,8 +1053,8 @@
       "area": "C12",
       "pass": true,
       "detail": "可见控件均有 label、toast aria-live=polite、状态徽标含中文、Tab 焦点有可见轮廓、Enter 可打开箱 F",
-      "ms": 2301,
-      "at": "2026-12-28T12:19:32.023Z"
+      "ms": 1528,
+      "at": "2026-12-28T13:42:32.900Z"
     },
     {
       "id": "C13-ui-legacy-filter-note",
@@ -1062,8 +1062,8 @@
       "area": "C13",
       "pass": true,
       "detail": "状态=待封→仅 F、关键字=羽纹→仅 B、清除→6 箱；备注保存后整页刷新仍保留",
-      "ms": 2696,
-      "at": "2026-12-28T12:19:34.720Z"
+      "ms": 2721,
+      "at": "2026-12-28T13:42:35.622Z"
     },
     {
       "id": "C14-ui-legacy-export",
@@ -1071,11 +1071,11 @@
       "area": "C14",
       "pass": true,
       "detail": "浏览器下载 lihe-handover.csv：73 行（表头 + 72 件），列头与末行正确",
-      "ms": 2398,
-      "at": "2026-12-28T12:19:37.118Z"
+      "ms": 1868,
+      "at": "2026-12-28T13:42:37.490Z"
     }
   ],
   "perf": null,
-  "firstInteractiveMs": 402,
+  "firstInteractiveMs": 419,
   "infrastructureError": null
 }

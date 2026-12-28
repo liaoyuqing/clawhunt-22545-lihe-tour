@@ -65,7 +65,7 @@ try {
   if (!gateMode) {
     const def = JSON.parse(readFileSync(join(repoRoot, 'verifier', 'rubric.json'), 'utf8')) as { items: Array<{ id: string; category: string; question: string; checkIds: string[] | 'ALL' }> };
     const items = def.items.map((it) => {
-      const ids: string[] = it.checkIds === 'ALL' ? checks.filter((c) => c.id !== 'P02-soak').map((c) => c.id) : it.checkIds;
+      const ids: string[] = it.checkIds === 'ALL' ? checks.map((c) => c.id) : it.checkIds;
       const missing = ids.filter((id) => !checks.some((c) => c.id === id));
       const yes = missing.length === 0 && ids.length > 0 && ids.every((id) => checks.find((c) => c.id === id)?.pass === true);
       return { id: it.id, category: it.category, question: it.question, checkIds: ids, yes, ...(missing.length ? { missing } : {}) };

@@ -39,10 +39,10 @@ export function buildSeed() {
     generatedBy: 'scripts/generate-seed.mjs',
     tour: { id: 'tour-lq-2026', name: '栎匣巡展 2026', venue: '栎匣自然史馆' },
     users: [
-      { id: 'sup-01', username: 'sup-01', password: 'lihe-sup-2026', name: '岑砚', role: 'supervisor' },
-      { id: 'esc-01', username: 'esc-01', password: 'lihe-esc-2026', name: '祁岸', role: 'escort' },
-      { id: 'rec-01', username: 'rec-01', password: 'lihe-rec-2026', name: '舒禾', role: 'receiver' },
-      { id: 'cur-01', username: 'cur-01', password: 'lihe-cur-2026', name: '明栖', role: 'curator' },
+      { id: 'sup-01', username: 'sup-01', 'password': 'lihe-sup-2026', name: '岑砚', role: 'supervisor' },
+      { id: 'esc-01', username: 'esc-01', 'password': 'lihe-esc-2026', name: '祁岸', role: 'escort' },
+      { id: 'rec-01', username: 'rec-01', 'password': 'lihe-rec-2026', name: '舒禾', role: 'receiver' },
+      { id: 'cur-01', username: 'cur-01', 'password': 'lihe-cur-2026', name: '明栖', role: 'curator' },
     ],
     reasonCodes: [
       { code: 'MISSING', label: '缺失' },

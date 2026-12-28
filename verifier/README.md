@@ -45,8 +45,8 @@ npx tsx run.ts --app ../reference-solution --api-app <变异体目录> --gate --
 |---|---|
 | `run.ts` | 入口：构建、启动函数服务与 Web、启动浏览器、运行套件、输出 JSON 与 rubric |
 | `suite.ts` | 检查注册与断言（本包核心） |
-| `checks/http-full.ts`、`checks/http-gate.ts` | HTTP 功能/回归/并发/权限/审计检查与门禁检查 |
-| `lib/*`、`harness.ts`、`soak.ts` | 进程与浏览器基础设施、HTTP 客户端、CSV 解析、30 并发压测 |
+| `lib/core.ts`、`lib/http.ts`、`lib/harness.ts` | 共享工具：断言、CSV、黑盒 HTTP 客户端、进程与浏览器启动；`suite.ts` 只经这些工具访问被测系统 |
+| `harness.ts`、`soak.ts` | 进程/浏览器基础设施入口与 30 并发压测 |
 | `rubric.json` | 58 条是/否 rubric，每条映射到具体检查 ID |
 | `review-independence.md` | 独立性、复核过程、结果与已知限制的声明 |
 | `opposition/` | 8 份变异反例定义、等价实现（命令账本）、门禁脚本 |
@@ -66,7 +66,7 @@ npx tsx run.ts --app ../reference-solution --api-app <变异体目录> --gate --
 
 ## 4. Rubric
 
-`rubric.json` 共 58 条，是/否问题，覆盖：旧功能回归、跨端、触控与无溢出、可访问性、封签事务与权限、幂等与并发、启封与签码唯一、到达与差异隔离、复核与账号分离、只增审计与导出、来源与环境。每条给出 `checkIds`；检查全部通过才记 `yes`，结果写入输出 JSON 的 `rubric.items`。
+`rubric.json` 共 58 条，是/否问题，覆盖：旧功能回归、跨端、触控与无溢出、可访问性、封签事务与权限、幂等与并发、启封与签码唯一、到达与差异隔离、复核与账号分离、只增审计与导出、来源与环境。每条给出 `checkIds`；检查全部通过才记 `yes`，结果写入输出 JSON 的 `rubric.items`。`checkIds: "ALL"` 在运行时展开为本次实际执行的全部检查：启用 `--soak-seconds` 时包含 `P02-soak`，未启用时只包含当时执行的 52 项。
 
 ## 5. 门禁模式（`--gate`）
 
@@ -77,4 +77,3 @@ npx tsx run.ts --app ../reference-solution --api-app <变异体目录> --gate --
 - 验证器不读取参考解源代码；`M01-independence` 在运行时检查本验证器源码不含对参考解服务端的导入。
 - 运行产物（截图、JSON、日志）落在 `proof/` 与 `evidence/`；每次运行使用临时数据目录，不修改仓库内种子或业务数据。
 - 本机没有真实 GCP/Firestore，验证对象是 Functions Framework + 本地事务存储；真实云端行为不在本验证器范围（详见根 `README.md`）。
-

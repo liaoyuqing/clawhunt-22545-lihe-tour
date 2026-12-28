@@ -1,0 +1,10 @@
+legacy api up port=19320
+legacy web up port=19321
+after-login count: 当前筛选共 72 行，当前屏显示 12 行。
+legacy_table_rows=78
+filtered count: 当前筛选共 12 行，当前屏显示 12 行。
+note_saved=true
+note_persisted=true
+legacy_export_rows=12 (预期缺陷：只导出当前屏 12 行，完整筛选 72 行)
+legacy_mobile_overflow innerWidth=390 scrollWidth=1240 overflow=true
+SMOKE_LEGACY_OK legacy_rows=72 export_rows=12 note_persisted=true mobile_overflow=true

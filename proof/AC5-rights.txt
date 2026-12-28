@@ -7,8 +7,8 @@ OK   种子仅 4 个合成账号 + 5 个差异代码
 OK   种子不含外部 URL/真实凭据模式
 OK   starter/reference 种子逐字节一致
 OK   种子可由生成器复现（同哈希） :: sha256=88e433a73415ebdb902e4cf94c0714c90a26299a28a426802488c6d3adceec14
-OK   ASSETS.csv 记录自创资产 >= 60 :: rows=352
-OK   ASSETS.csv 每条哈希与文件一致 :: rows=352 badHash=0 missing=0 nodeModulesRows=0
+OK   ASSETS.csv 记录自创资产 >= 60 :: rows=328
+OK   ASSETS.csv 每条哈希与文件一致 :: rows=328 badHash=0 missing=0 nodeModulesRows=0
 OK   ASSETS.csv 种子哈希对应生成器
 OK   ASSETS.csv 字段含作者/日期/来源/许可/ai_training/derivative_allowed
 OK   SBOM CycloneDX 组件 >= 150 :: components=202
@@ -30,6 +30,6 @@ OK   AC2 SMOKE_LEGACY_OK
 OK   AC3 结果全部通过且 rubric 全为是 :: passed=53/53 rubric=58/58
 OK   AC4 8 反例全拒 + 2 正解全过
 OK   evidence 截图 >= 3 张 :: png=9
-OK   run-logs 干净克隆实测日志存在 :: node20-build-gold.log,node20-build-starter.log,node20-verify-results.log,node20-verify-run.log
+OK   run-logs 干净克隆实测日志存在 :: node20-build-gold.log,node20-build-starter.log,node20-verify-results.log,node20-verify-run.log,node22-clean-build.log,node22-clean-coldup.log,node22-clean-evidence.log,node22-clean-npm-ci.log,node22-clean-opposition.log,node22-clean-smoke-legacy.log,node22-clean-typecheck-gold.log,node22-clean-typecheck-starter.log,node22-clean-verify-gold.log
 
-RIGHTS_CLEAR assets=352 sbom=202 license_dirs=202 seed_sha256=88e433a73415ebdb902e4cf94c0714c90a26299a28a426802488c6d3adceec14 secret_hits=0 hygiene_hits=0 proofs=6
+RIGHTS_CLEAR assets=328 sbom=202 license_dirs=202 seed_sha256=88e433a73415ebdb902e4cf94c0714c90a26299a28a426802488c6d3adceec14 secret_hits=0 hygiene_hits=0 proofs=6

@@ -90,8 +90,21 @@ gold 与等价实现需提供以下可见文案/锚点，便于黑盒浏览器�
 - 异步反馈：`[data-testid="toast"]` 带 `aria-live`。
 - 状态中文映射：`open` 待封、`sealed` 已封、`pending_review` 待复核、`received` 已签收、`returned` 退回补正。
 
+### 4.1 黑盒测试实际依赖的补充锚点（与 `verifier/suite.ts` 对齐）
+
+以下锚点是 `verifier/suite.ts` 断言直接使用的，实现参考解或等价实现时需一并满足：
+
+- 初始数据加载完成后，`[data-testid="app-shell"]` 带 `data-ready="true"`；登录成功后未就绪前可不带该属性。
+- 箱列表为 `ul.box-list`，直接子元素为 `li`，每个 `li` 内含 `[data-testid="box-A"]`…按钮；筛选后 `.box-list > li` 数量等于匹配箱数。
+- 明细标题 `[data-testid="detail-title"]` 文本含箱代码与「箱」（如「A箱」）；已封信息 `[data-testid="seal-info"]` 文本含当前封签码。
+- `[data-testid="item-list"]` 为 `<ul>`，直接子元素为每件 `<li>`（12 个）；每件文本含件码、核对/到达状态，`<strong>` 显示件名。
+- 押运员核对复选框的 label 为 `label[for="check-<itemId>"]`（如 `check-item-a-01`），共 12 个，label 文本含「核对」与件码；已封箱后 `[data-testid="seal-code"]` 不再存在于 DOM。
+- 每件到达按钮的可访问名为「到达一致 <件码>」「标为差异 <件码>」（如「到达一致 LQ-E-01」「标为差异 LQ-E-02」）。
+- 复核理由输入框 label 为「复核理由」且带 `[data-testid="review-reason"]`；启封理由输入框 label 为「启封理由」且带 `[data-testid="unseal-reason"]`。
+- 主管复核面板 1440 宽下 `.review-grid` 计算后的 `grid-template-columns` 为三列；三个子面板测试锚点为 `review-packing`、`review-seal`、`review-arrival`，父容器 `review-panel`。
+- `[data-testid="toast"]` 的 `aria-live` 为 `polite`，异步反馈文本需包含关键文案：`封签成功`、`封签一致`、`到达一致`、`待复核`、`已放行签收`、`备注已保存`。
+
 ## 5. 说明
 
 - 平台只读正文与仓库文本，不能运行仓库；因此每个验证点都有对应日志/JSON/截图与正反向对照。
 - 本机无真实 GCP 凭据；Firestore 语义由本地事务存储复现，真实云端部署未验证，`README.md` 与交付正文如实说明。
-
