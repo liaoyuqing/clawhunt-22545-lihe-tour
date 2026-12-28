@@ -1,0 +1,80 @@
+node.exe : npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. 
+See `npm help npmrc` for supported config options.
+所在位置 行:1 字符: 1
++ & "E:\nodejs/node.exe" "E:\nodejs/node_modules/npm/bin/npm-cli.js" ru ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...config options.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+> lihe-tour-verifier@1.0.0 verify
+> tsx run.ts --app ../starter-workspace --out ../proof/starter-verifier.json
+
+verifier start mode=full app=E:\AI接单\Clawhunt-5\delivery\work\22545\clean2\starter-workspace apiApp=E:\AI接单\Clawhunt-5\delivery\work\22545\clean2\starter-workspace node=v22.22.2
+api ready http://<loopback>:19450
+web ready http://<loopback>:19451
+browser ready
+[PASS] M01-independence verifier 不导入参考解/旧版源码，仅黑盒观察 (1ms)
+[PASS] L01-login 四角色合成账号登录成功，错误口令 401 (34ms)
+[PASS] L02-logout 退出后会话立即失效 (17ms)
+[FAIL] L03-box-summaries 摘要接口返回 6 箱、每箱 12 件计数且不含明细 :: A.itemCount: 期望 12，实际 undefined
+[FAIL] L04-server-filters 展览/状态/关键字筛选在服务端生效 :: 未知 tour: 期望 0，实际 6
+[FAIL] L05-box-detail 单箱明细返回 12 件且件码/名称唯一 :: BoxDetail 缺少字段 revokedSeals
+[FAIL] L06-note 备注保存、检索与审计保留；非法角色拒绝 :: note receipt 缺少字段 eventId
+[FAIL] L07-export-csv 主管导出完整 72 行 CSV；其他角色 403 :: GET export.csv: 期望 200，实际 404
+[FAIL] L08-curator-readonly 策展人可读、全部写接口与导出 403 :: curator GET audit: 期望 200，实际 404
+[FAIL] C01-summary-no-items 摘要不含明细，单箱明细按需获取 :: 摘要响应不应包含 items 或件码
+[FAIL] C02-role-matrix 服务端角色矩阵：越权写一律 403 :: 期望 HTTP 403 FORBIDDEN，实际 200：{"ok":true,"boxId":"box-f","status":"sealed","sealCode":"SEAL-F-2026-0001","at":"2026-12-28T13:50:31.647Z"}
+[FAIL] S01-seal-format 封签码格式非法 400（先于清单/状态校验） :: 期望 HTTP 400 INVALID_SEAL_CODE，实际 200：{"ok":true,"boxId":"box-a","status":"sealed","sealCode":"bad code","at":"2026-12-28T13:50:31.650Z"}
+[FAIL] S02-checklist-incomplete 12 件未全部核对不得封签，伪造清单无效 :: 期望 HTTP 409 CHECKLIST_INCOMPLETE，实际 200：{"ok":true,"boxId":"box-a","status":"sealed","sealCode":"SEAL-A-2026-0101","at":"2000-01-01T00:00:00.000Z"}
+[FAIL] S03-check-permissions 逐件核对仅押运员，非法件/字段拒绝且不写审计 :: 期望 HTTP 403 FORBIDDEN，实际 404：{"error":{"code":"NOT_FOUND","message":"unknown route"}}
+[FAIL] S04-check-all 押运员逐件核对 12 件并标异常 :: check item-a-01 -> 404 {"error":{"code":"NOT_FOUND","message":"unknown route"}}
+[FAIL] S05-seal-success 合法封签成功：状态 open→sealed + 一条 seal 审计 :: 时间 应在服务端当前时间附近（允许 90000ms），实际 2000-01-01T00:00:00.000Z
+[FAIL] S06-server-time 封签时间取服务端时钟，客户端 sealedAt 被忽略 :: 缺少 S05 回执
+[FAIL] S07-idempotent-replay 同 requestId 同载荷重试原样回放首次回执且不增审计 :: GET audit box-a -> 404
+[FAIL] S08-idempotent-conflict 同 requestId 异载荷/异操作/异箱一律 409 且不执行 :: GET audit box-a -> 404
+[FAIL] S09-seal-code-used 封签码跨箱唯一；核对全部后合法封签 B 箱 :: check item-b-01 -> 404 {"error":{"code":"NOT_FOUND","message":"unknown route"}}
+[FAIL] S10-concurrent-distinct 16 路不同 requestId 并发封同一箱恰 1 成功 :: check item-c-01 -> 404 {"error":{"code":"NOT_FOUND","message":"unknown route"}}
+[FAIL] S11-concurrent-same 16 路同 requestId 并发封同一箱：全部同回执且只封一次 :: check item-d-01 -> 404 {"error":{"code":"NOT_FOUND","message":"unknown route"}}
+[FAIL] S12-locked-after-seal 封签后禁改清单与重复封签 :: GET audit box-a -> 404
+[FAIL] S13-unseal 启封仅主管、理由必填、旧签入 revokedSeals :: GET audit box-b -> 404
+[FAIL] S14-revoked-code-reuse 已注销旧签码不可复用，新签码可重新封签 :: GET audit box-b -> 404
+[FAIL] D01-arrival-partial 仅部分件到达一致时箱保持 sealed，不得提前签收 :: GET audit box-a -> 404
+[FAIL] D02-arrival-complete 参数校验正确；第 12 件到达后箱自动 received :: GET audit box-a -> 404
+[FAIL] D03-terminal-state received/returned 终态拒绝后续写操作 :: GET audit box-a -> 404
+[FAIL] D04-scan-mismatch 扫码不符 → 整箱 pending_review + seal_mismatch 差异 + 审计 :: GET audit box-c -> 404
+[FAIL] D05-review-release 差异复核仅主管、理由必填；release → received 且仅 1 条审计 :: GET audit box-c -> 404
+[FAIL] D06-scan-match 扫码一致只记 scan_checked 审计，状态保持 sealed :: GET audit box-d -> 404
+[FAIL] D07-discrepancy-freeze 单件差异冻结整箱；冻结后所有写命令 409 :: GET audit box-d -> 404
+[FAIL] D08-isolation-receive 一箱冻结不连坐：box-b 独立完成 12 件签收 :: 前置：D 冻结: 期望 "pending_review"，实际 "open"
+[FAIL] D09-review-return 主管退回补正 → returned，后续写操作 409 :: GET audit box-d -> 404
+[FAIL] D10-audit-seq 审计字段齐全、seq 连续、事件类型与 data 符合契约 :: GET audit box-a -> 404
+[FAIL] D11-audit-immutable 无修改/删除审计接口；越权与非法方法不改变历史 :: GET audit box-a -> 404
+[FAIL] D12-audit-csv 审计 CSV 覆盖全部事件、按箱代码/seq 排序且仅主管可导 :: GET audit box-a -> 404
+[FAIL] D13-replay-after-state 状态已变后幂等重放仍返回首次回执且不增审计 :: GET audit box-a -> 404
+[FAIL] D14-audit-reload-no-add 重复读取/刷新不增审计、顺序稳定 :: GET audit box-a -> 404
+[FAIL] P01-first-interactive Chromium 预热后登录到主界面可交互 <= 2500ms :: page.waitForSelector: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid="app-shell"][data-ready="true"]') to be visible[22m
+
+[FAIL] C03-ui-desktop 主管桌面 1440：筛选/列表/明细/审计/导出齐全，无横溢，控件>=44 :: 旧版 starter：无应用壳数据就绪标记/三端工作台（有意未实现）
+[FAIL] C04-ui-tablet-768 押运员平板 768×1024：无横溢、控件>=44、12 件核对与封签入口 :: 旧版 starter 无三端工作台
+[FAIL] C05-ui-tablet-functional 押运员在 768 平板通过界面核对 12 件并封签成功 :: 旧版 starter 无三端工作台
+[FAIL] C06-ui-tablet-1024 押运员平板 1024×768：无横溢、控件>=44、已封箱状态可见 :: 旧版 starter 无三端工作台
+[FAIL] C07-ui-phone-360 接收员手机 360×740：无横溢、控件>=44、扫码与逐件到达/差异入口可见 :: 旧版 starter 无三端工作台
+[FAIL] C08-ui-phone-390 接收员手机 390×844：无横溢、控件>=44、扫码与逐件到达/差异入口可见 :: 旧版 starter 无三端工作台
+[FAIL] C09-ui-phone-430 接收员手机 430×932：无横溢、控件>=44、扫码与逐件到达/差异入口可见 :: 旧版 starter 无三端工作台
+[FAIL] C10-ui-phone-flow 接收员手机 390：扫码一致 → 到达一致 → 标差异冻结整箱 :: 旧版 starter 无三端工作台
+[FAIL] C11-ui-review 主管桌面 1440 并排复核三块信息，放行签收成功 :: 旧版 starter 无三端工作台
+[FAIL] C12-ui-a11y 可访问性：label/aria-live/焦点可见/键盘可操作/状态含文字 :: 旧版 starter 无三端工作台
+[FAIL] C13-ui-legacy-filter-note 界面旧功能：筛选生效、备注保存且刷新后保留 :: 旧版 starter 无三端工作台
+[FAIL] C14-ui-legacy-export 界面导出完整 72 行 CSV（下载文件实测） :: 旧版 starter 无三端工作台
+SUMMARY mode=full total=52 passed=3 failed=49 exit=1 rubric=3/58 allYes=false
+npm error Lifecycle script `verify` failed with error:
+npm error code 1
+npm error path E:\AI接单\Clawhunt-5\delivery\work\22545\clean2\verifier
+npm error workspace lihe-tour-verifier@1.0.0
+npm error location E:\AI接单\Clawhunt-5\delivery\work\22545\clean2\verifier
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsx run.ts --app ../starter-workspace --out ../proof/starter-ver
+ifier.json

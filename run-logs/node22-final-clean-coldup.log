@@ -1,0 +1,10 @@
+seed_sha256 reference=88e433a73415ebdb-prefix starter=88e433a73415ebdb-prefix equal=true
+[cold-1] api started port=19310 dataDir=E:\Temp\lihe-coldup-my7c1klc-nsjuwq
+[cold-1] digest=87ee281557bfd47f-prefix boxes=6 items=12 audits=0
+[restart] note write status=200 code=ok
+[restart] api started port=19310 dataDir=E:\Temp\lihe-coldup-my7c1klc-nsjuwq
+[restart] note_kept=true audit_events=1
+[cold-2] api started port=19310 dataDir=E:\Temp\lihe-coldup-my7c1klc-nsjuwq
+[cold-2] digest=87ee281557bfd47f-prefix boxes=6 items=12 audits=0
+digests_equal=true
+COLDUP_OK runs=2 digest=87ee281557bfd47f-prefix seed_sha256=88e433a73415ebdb-prefix restart_note_kept=true

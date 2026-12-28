@@ -1,0 +1,70 @@
+node.exe : npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. 
+See `npm help npmrc` for supported config options.
+所在位置 行:1 字符: 1
++ & "E:\nodejs/node.exe" "E:\nodejs/node_modules/npm/bin/npm-cli.js" ru ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...config options.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+> lihe-tour-starter@1.0.0 typecheck
+> svelte-kit sync && tsc -p tsconfig.server.json --noEmit && svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: e:\AI接单\Clawhunt-5\delivery\work\22545\clean2\starter-workspace
+Getting Svelte diagnostics...
+
+e:\AI接单\Clawhunt-5\delivery\work\22545\clean2\starter-workspace\src\routes\+page.svelte:112:13
+Warn: Using `on:submit` to listen to the submit event is deprecated. Use the event attribute `onsubmit` instead
+https://svelte.dev/e/event_directive_deprecated (svelte)
+      <p class="hint">旧桌面点交簿：6 箱 72 件，按展览筛选、备注、封签与当前屏导出。</p>
+      <form on:submit|preventDefault={doLogin} class="login-form">
+        <div class="field"><label for="login-username">账号</label><input id="login-username" type="text" bind:value={username} autocomplete="username" /></div>
+
+e:\AI接单\Clawhunt-5\delivery\work\22545\clean2\starter-workspace\src\routes\+page.svelte:125:29
+Warn: Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated (svelte)
+      <span>{user.name}</span>
+      <button type="button" on:click={doLogout}>退出</button>
+    </header>
+
+e:\AI接单\Clawhunt-5\delivery\work\22545\clean2\starter-workspace\src\routes\+page.svelte:131:29
+Warn: Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated (svelte)
+      <div class="field"><label for="filter-q">关键字</label><input id="filter-q" type="text" bind:value={filterQ} autocomplete="off" /></div>
+      <button type="button" on:click={exportCurrentScreen}>导出当前屏 CSV</button>
+    </div>
+
+e:\AI接单\Clawhunt-5\delivery\work\22545\clean2\starter-workspace\src\routes\+page.svelte:144:37
+Warn: Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated (svelte)
+              <input type="text" aria-label={"封签码 " + box.code} bind:value={sealDrafts[box.id]} />
+              <button type="button" on:click={() => sealBox(box)} disabled={busy}>封签</button>
+              <input type="text" aria-label={"点交备注 " + box.code} bind:value={noteDrafts[box.id]} />
+
+e:\AI接单\Clawhunt-5\delivery\work\22545\clean2\starter-workspace\src\routes\+page.svelte:146:37
+Warn: Using `on:click` to listen to the click event is deprecated. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated (svelte)
+              <input type="text" aria-label={"点交备注 " + box.code} bind:value={noteDrafts[box.id]} />
+              <button type="button" on:click={() => saveNote(box)} disabled={busy}>保存备注</button>
+            </td>
+
+e:\AI接单\Clawhunt-5\delivery\work\22545\clean2\starter-workspace\src\routes\+page.svelte:152:91
+Warn: Using `on:change` to listen to the change event is deprecated. Use the event attribute `onchange` instead
+https://svelte.dev/e/event_directive_deprecated (svelte)
+              <td>{box.code}</td><td>{item.code}</td><td>{item.name}</td>
+              <td><input type="checkbox" checked={checkedDrafts[item.id] ?? item.checked} on:change={(e) => { checkedDrafts[item.id] = e.currentTarget.checked; checkedDrafts = { ...checkedDrafts }; }} /></td>
+              <td>{item.anomaly ? '异常' : '正常'}</td><td>{item.arrival}</td><td>{box.sealCode ?? '—'}</td><td>{box.note ?? '—'}</td>
+
+e:\AI接单\Clawhunt-5\delivery\work\22545\clean2\starter-workspace\src\routes\+page.svelte:28:3
+Warn: Legacy mode is deprecated. Replace `$:` statements with `$derived(...)` or `$effect(...)`
+https://svelte.dev/e/legacy_mode_deprecated (svelte)
+
+  $: filteredBoxes = boxes.filter((b) =>
+    (!filterTour || b.tourId === filterTour) &&
+    (!filterStatus || b.status === filterStatus) &&
+    (!filterQ.trim() || b.code.toLowerCase().includes(filterQ.trim().toLowerCase()) || b.title.toLowerCase().includes(filterQ.trim().toLowerCase()) || (b.note ?? '').toLowerCase().includes(filterQ.trim().toLowerCase()))
+  );
+  $: allRows = filteredBoxes.flatMap((box) => box.items.map((item) => ({ box, item })));
+
+====================================
+svelte-check found 0 errors and 7 warnings in 1 file

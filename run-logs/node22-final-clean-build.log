@@ -1,0 +1,748 @@
+node.exe : npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. 
+See `npm help npmrc` for supported config options.
+所在位置 行:1 字符: 1
++ & "E:\nodejs/node.exe" "E:\nodejs/node_modules/npm/bin/npm-cli.js" ru ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...config options.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+> lihe-tour-taskpack@1.0.0 build
+> npm run build -w reference-solution && npm run build -w starter-workspace
+
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm he
+lp npmrc` for supported config options.
+
+> lihe-tour-reference@1.0.0 build
+> npm run build:server && vite build
+
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm he
+lp npmrc` for supported config options.
+
+> lihe-tour-reference@1.0.0 build:server
+> node scripts/build-server.mjs
+
+
+  dist\index.cjs  27.8kb
+
+Done in 21330ms
+vite v7.3.8 building ssr environment for production...
+transforming...
+21:47:39 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:48:1 `{@const ...}` is deprecated in runes mode. Use de
+claration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+46: 
+47: {#if constructors[1]}
+48:   {@const Pyramid_0 = constructors[0]}
+                                          ^
+49:               <!-- svelte-ignore binding_property_non_reactive -->
+50:               <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params}>
+21:47:39 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:56:1 `{@const ...}` is deprecated in runes mode. Use de
+claration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+54: 
+55: {:else}
+56:   {@const Pyramid_0 = constructors[0]}
+                                          ^
+57:   <!-- svelte-ignore binding_property_non_reactive -->
+58:   <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params} />
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:291:12 Using `on:submit` to listen to the submit event is depreca
+ted. Use the event attribute `onsubmit` instead
+https://svelte.dev/e/event_directive_deprecated
+289:       <h1>栎匣巡展 · 箱件封签点交台</h1>
+290:       <p class="hint">合成演示环境：6 箱 × 12 件 = 72 件标本。请使用任务书中的演示账号登录。</p>
+291:       <form on:submit|preventDefault={doLogin} class="login-form">
+                                                   ^
+292:         <div class="field">
+293:           <label for="login-username">账号</label>
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:314:42 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+312:       <h1>栎匣巡展 · 箱件封签点交台</h1>
+313:       <span class="who">{ROLE_LABELS[role]} · {user.name}</span>
+314:       <button type="button" class="ghost" on:click={doLogout}>退出</button>
+                                                                  ^
+315:     </header>
+316: 
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:317:26 Using `on:submit` to listen to the submit event is depreca
+ted. Use the event attribute `onsubmit` instead
+https://svelte.dev/e/event_directive_deprecated
+315:     </header>
+316: 
+317:     <form class="filters" on:submit|preventDefault={applyFilters} aria-label="筛选">
+                                                                      ^
+318:       <div class="field">
+319:         <label for="filter-tour">展览</label>
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:350:53 `class:` directives are deprecated. Use a `class` attribut
+e with an object or array instead
+https://svelte.dev/e/class_directive_deprecated
+348:           {#each boxes as box (box.id)}
+349:             <li>
+350:               <button type="button" class="box-item" class:selected={selectedId === box.id} data-testid={"box-" + 
+box.code} aria-pressed={selectedId === box.id} on:click={() => openBox(box.id)}>
+                                                                                                ^
+351:                 <span class="box-code">{box.code} 箱</span>
+352:                 <span class="box-title">{box.title}</span>
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:350:161 Using `on:click` to listen to the click event is deprecat
+ed. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+348:           {#each boxes as box (box.id)}
+349:             <li>
+350:               <button type="button" class="box-item" class:selected={selectedId === box.id} data-testid={"box-" + 
+box.code} aria-pressed={selectedId === box.id} on:click={() => openBox(box.id)}>
+                                                                                                                       
+                                                                               ^
+351:                 <span class="box-code">{box.code} 箱</span>
+352:                 <span class="box-title">{box.title}</span>
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:379:36 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+377:                 <input id="note-input" type="text" data-testid="note-input" bind:value={noteInput} autocomplete="o
+ff" />
+378:               </div>
+379:               <button type="button" on:click={saveNote} disabled={busy}>保存备注</button>
+                                                            ^
+380:             </div>
+381:           {/if}
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:389:52 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+387:                 <input id="seal-code" type="text" data-testid="seal-code" bind:value={sealCode} autocomplete="off"
+ />
+388:               </div>
+389:               <button type="button" class="primary" on:click={sealBox} disabled={busy}>封签提交</button>
+                                                                           ^
+390:             </div>
+391:           {/if}
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:399:52 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+397:                 <input id="scan-code" type="text" data-testid="scan-code" bind:value={scanCode} autocomplete="off"
+ />
+398:               </div>
+399:               <button type="button" class="primary" on:click={scanSeal} disabled={busy}>核对封签</button>
+                                                                            ^
+400:             </div>
+401:             <div class="action-row">
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:434:130 Using `on:change` to listen to the change event is deprec
+ated. Use the event attribute `onchange` instead
+https://svelte.dev/e/event_directive_deprecated
+432:                 {#if isEscort && detail.status === 'open'}
+433:                   <div class="item-actions">
+434:                     <input class="check-box" type="checkbox" id={"check-" + item.id} checked={item.check.checked} 
+disabled={busy} on:change={(e) => toggleCheck(item, e.currentTarget.checked)} />
+                                                                                                                       
+                                                                             ^
+435:                     <label class="check-label" for={"check-" + item.id}>核对 {item.code}</label>
+436:                     <button type="button" class="small" on:click={() => toggleAnomaly(item)} disabled={busy} aria-
+label={"标为异常 " + item.code}>标为异常</button>
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:436:56 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+434:                     <input class="check-box" type="checkbox" id={"check-" + item.id} checked={item.check.checked} 
+disabled={busy} on:change={(e) => toggleCheck(item, e.currentTarget.checked)} />
+435:                     <label class="check-label" for={"check-" + item.id}>核对 {item.code}</label>
+436:                     <button type="button" class="small" on:click={() => toggleAnomaly(item)} disabled={busy} aria-
+label={"标为异常 " + item.code}>标为异常</button>
+                                                                                                 ^
+437:                   </div>
+438:                 {/if}
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:441:56 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+439:                 {#if isReceiver && detail.status === 'sealed'}
+440:                   <div class="item-actions">
+441:                     <button type="button" class="small" on:click={() => markArrival(item, 'arrived_ok')} disabled=
+{busy} aria-label={"到达一致 " + item.code}>到达一致</button>
+                                                                                                             ^
+442:                     <button type="button" class="small warn" on:click={() => markArrival(item, 'discrepancy')} dis
+abled={busy} aria-label={"标为差异 " + item.code}>标为差异</button>
+443:                   </div>
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:442:61 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+440:                   <div class="item-actions">
+441:                     <button type="button" class="small" on:click={() => markArrival(item, 'arrived_ok')} disabled=
+{busy} aria-label={"到达一致 " + item.code}>到达一致</button>
+442:                     <button type="button" class="small warn" on:click={() => markArrival(item, 'discrepancy')} dis
+abled={busy} aria-label={"标为差异 " + item.code}>标为差异</button>
+                                                                                                                   ^
+443:                   </div>
+444:                 {/if}
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:480:51 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+478:               </div>
+479:               <div class="button-row">
+480:                 <button type="button" class="warn" on:click={() => decideReview('return')} disabled={busy}>退回补正</b
+utton>
+                                                                                               ^
+481:                 <button type="button" class="primary" on:click={() => decideReview('release')} disabled={busy}>放行签
+收</button>
+482:               </div>
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:481:54 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+479:               <div class="button-row">
+480:                 <button type="button" class="warn" on:click={() => decideReview('return')} disabled={busy}>退回补正</b
+utton>
+481:                 <button type="button" class="primary" on:click={() => decideReview('release')} disabled={busy}>放行签
+收</button>
+                                                                                                   ^
+482:               </div>
+483:             </section>
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:494:51 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+492:                   <input id="unseal-reason" type="text" data-testid="unseal-reason" bind:value={unsealReason} auto
+complete="off" />
+493:                 </div>
+494:                 <button type="button" class="warn" on:click={unsealBox} disabled={busy}>启封并注销旧签</button>
+                                                                            ^
+495:               </div>
+496:             </section>
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:523:36 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+521:             <p class="meta">导出服务端完整清单与审计，不受当前屏限制。</p>
+522:             <div class="button-row">
+523:               <button type="button" on:click={() => downloadCsv('items')} disabled={busy}>导出 CSV</button>
+                                                                              ^
+524:               <button type="button" on:click={() => downloadCsv('audit')} disabled={busy}>导出审计 CSV</button>
+525:             </div>
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:524:36 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+522:             <div class="button-row">
+523:               <button type="button" on:click={() => downloadCsv('items')} disabled={busy}>导出 CSV</button>
+524:               <button type="button" on:click={() => downloadCsv('audit')} disabled={busy}>导出审计 CSV</button>
+                                                                              ^
+525:             </div>
+526:           </section>
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:531:23 `class:` directives are deprecated. Use a `class` attribut
+e with an object or array instead
+https://svelte.dev/e/class_directive_deprecated
+529:     </main>
+530: 
+531:     <div class="toast" class:error={toastIsError} data-testid="toast" role="status" aria-live="polite">{toast}</di
+v>
+                                                      ^
+532:   </div>
+533: {/if}
+21:47:40 [vite-plugin-svelte] src/routes/+page.svelte:50:2 Legacy mode is deprecated. Replace `$:` statements with `$de
+rived(...)` or `$effect(...)`
+https://svelte.dev/e/legacy_mode_deprecated
+48:   let reviewReason = '';
+49: 
+50:   $: role = user ? user.role : '';
+                                      ^
+51:   $: isSupervisor = role === 'supervisor';
+52:   $: isEscort = role === 'escort';
+✓ 150 modules transformed.
+rendering chunks...
+vite v7.3.8 building client environment for production...
+transforming...
+21:47:44 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:48:1 `{@const ...}` is deprecated in runes mode. Use de
+claration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+46: 
+47: {#if constructors[1]}
+48:   {@const Pyramid_0 = constructors[0]}
+                                          ^
+49:               <!-- svelte-ignore binding_property_non_reactive -->
+50:               <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params}>
+21:47:44 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:56:1 `{@const ...}` is deprecated in runes mode. Use de
+claration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+54: 
+55: {:else}
+56:   {@const Pyramid_0 = constructors[0]}
+                                          ^
+57:   <!-- svelte-ignore binding_property_non_reactive -->
+58:   <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params} />
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:291:12 Using `on:submit` to listen to the submit event is depreca
+ted. Use the event attribute `onsubmit` instead
+https://svelte.dev/e/event_directive_deprecated
+289:       <h1>栎匣巡展 · 箱件封签点交台</h1>
+290:       <p class="hint">合成演示环境：6 箱 × 12 件 = 72 件标本。请使用任务书中的演示账号登录。</p>
+291:       <form on:submit|preventDefault={doLogin} class="login-form">
+                                                   ^
+292:         <div class="field">
+293:           <label for="login-username">账号</label>
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:314:42 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+312:       <h1>栎匣巡展 · 箱件封签点交台</h1>
+313:       <span class="who">{ROLE_LABELS[role]} · {user.name}</span>
+314:       <button type="button" class="ghost" on:click={doLogout}>退出</button>
+                                                                  ^
+315:     </header>
+316: 
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:317:26 Using `on:submit` to listen to the submit event is depreca
+ted. Use the event attribute `onsubmit` instead
+https://svelte.dev/e/event_directive_deprecated
+315:     </header>
+316: 
+317:     <form class="filters" on:submit|preventDefault={applyFilters} aria-label="筛选">
+                                                                      ^
+318:       <div class="field">
+319:         <label for="filter-tour">展览</label>
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:350:53 `class:` directives are deprecated. Use a `class` attribut
+e with an object or array instead
+https://svelte.dev/e/class_directive_deprecated
+348:           {#each boxes as box (box.id)}
+349:             <li>
+350:               <button type="button" class="box-item" class:selected={selectedId === box.id} data-testid={"box-" + 
+box.code} aria-pressed={selectedId === box.id} on:click={() => openBox(box.id)}>
+                                                                                                ^
+351:                 <span class="box-code">{box.code} 箱</span>
+352:                 <span class="box-title">{box.title}</span>
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:350:161 Using `on:click` to listen to the click event is deprecat
+ed. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+348:           {#each boxes as box (box.id)}
+349:             <li>
+350:               <button type="button" class="box-item" class:selected={selectedId === box.id} data-testid={"box-" + 
+box.code} aria-pressed={selectedId === box.id} on:click={() => openBox(box.id)}>
+                                                                                                                       
+                                                                               ^
+351:                 <span class="box-code">{box.code} 箱</span>
+352:                 <span class="box-title">{box.title}</span>
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:379:36 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+377:                 <input id="note-input" type="text" data-testid="note-input" bind:value={noteInput} autocomplete="o
+ff" />
+378:               </div>
+379:               <button type="button" on:click={saveNote} disabled={busy}>保存备注</button>
+                                                            ^
+380:             </div>
+381:           {/if}
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:389:52 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+387:                 <input id="seal-code" type="text" data-testid="seal-code" bind:value={sealCode} autocomplete="off"
+ />
+388:               </div>
+389:               <button type="button" class="primary" on:click={sealBox} disabled={busy}>封签提交</button>
+                                                                           ^
+390:             </div>
+391:           {/if}
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:399:52 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+397:                 <input id="scan-code" type="text" data-testid="scan-code" bind:value={scanCode} autocomplete="off"
+ />
+398:               </div>
+399:               <button type="button" class="primary" on:click={scanSeal} disabled={busy}>核对封签</button>
+                                                                            ^
+400:             </div>
+401:             <div class="action-row">
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:434:130 Using `on:change` to listen to the change event is deprec
+ated. Use the event attribute `onchange` instead
+https://svelte.dev/e/event_directive_deprecated
+432:                 {#if isEscort && detail.status === 'open'}
+433:                   <div class="item-actions">
+434:                     <input class="check-box" type="checkbox" id={"check-" + item.id} checked={item.check.checked} 
+disabled={busy} on:change={(e) => toggleCheck(item, e.currentTarget.checked)} />
+                                                                                                                       
+                                                                             ^
+435:                     <label class="check-label" for={"check-" + item.id}>核对 {item.code}</label>
+436:                     <button type="button" class="small" on:click={() => toggleAnomaly(item)} disabled={busy} aria-
+label={"标为异常 " + item.code}>标为异常</button>
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:436:56 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+434:                     <input class="check-box" type="checkbox" id={"check-" + item.id} checked={item.check.checked} 
+disabled={busy} on:change={(e) => toggleCheck(item, e.currentTarget.checked)} />
+435:                     <label class="check-label" for={"check-" + item.id}>核对 {item.code}</label>
+436:                     <button type="button" class="small" on:click={() => toggleAnomaly(item)} disabled={busy} aria-
+label={"标为异常 " + item.code}>标为异常</button>
+                                                                                                 ^
+437:                   </div>
+438:                 {/if}
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:441:56 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+439:                 {#if isReceiver && detail.status === 'sealed'}
+440:                   <div class="item-actions">
+441:                     <button type="button" class="small" on:click={() => markArrival(item, 'arrived_ok')} disabled=
+{busy} aria-label={"到达一致 " + item.code}>到达一致</button>
+                                                                                                             ^
+442:                     <button type="button" class="small warn" on:click={() => markArrival(item, 'discrepancy')} dis
+abled={busy} aria-label={"标为差异 " + item.code}>标为差异</button>
+443:                   </div>
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:442:61 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+440:                   <div class="item-actions">
+441:                     <button type="button" class="small" on:click={() => markArrival(item, 'arrived_ok')} disabled=
+{busy} aria-label={"到达一致 " + item.code}>到达一致</button>
+442:                     <button type="button" class="small warn" on:click={() => markArrival(item, 'discrepancy')} dis
+abled={busy} aria-label={"标为差异 " + item.code}>标为差异</button>
+                                                                                                                   ^
+443:                   </div>
+444:                 {/if}
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:480:51 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+478:               </div>
+479:               <div class="button-row">
+480:                 <button type="button" class="warn" on:click={() => decideReview('return')} disabled={busy}>退回补正</b
+utton>
+                                                                                               ^
+481:                 <button type="button" class="primary" on:click={() => decideReview('release')} disabled={busy}>放行签
+收</button>
+482:               </div>
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:481:54 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+479:               <div class="button-row">
+480:                 <button type="button" class="warn" on:click={() => decideReview('return')} disabled={busy}>退回补正</b
+utton>
+481:                 <button type="button" class="primary" on:click={() => decideReview('release')} disabled={busy}>放行签
+收</button>
+                                                                                                   ^
+482:               </div>
+483:             </section>
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:494:51 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+492:                   <input id="unseal-reason" type="text" data-testid="unseal-reason" bind:value={unsealReason} auto
+complete="off" />
+493:                 </div>
+494:                 <button type="button" class="warn" on:click={unsealBox} disabled={busy}>启封并注销旧签</button>
+                                                                            ^
+495:               </div>
+496:             </section>
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:523:36 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+521:             <p class="meta">导出服务端完整清单与审计，不受当前屏限制。</p>
+522:             <div class="button-row">
+523:               <button type="button" on:click={() => downloadCsv('items')} disabled={busy}>导出 CSV</button>
+                                                                              ^
+524:               <button type="button" on:click={() => downloadCsv('audit')} disabled={busy}>导出审计 CSV</button>
+525:             </div>
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:524:36 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+522:             <div class="button-row">
+523:               <button type="button" on:click={() => downloadCsv('items')} disabled={busy}>导出 CSV</button>
+524:               <button type="button" on:click={() => downloadCsv('audit')} disabled={busy}>导出审计 CSV</button>
+                                                                              ^
+525:             </div>
+526:           </section>
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:531:23 `class:` directives are deprecated. Use a `class` attribut
+e with an object or array instead
+https://svelte.dev/e/class_directive_deprecated
+529:     </main>
+530: 
+531:     <div class="toast" class:error={toastIsError} data-testid="toast" role="status" aria-live="polite">{toast}</di
+v>
+                                                      ^
+532:   </div>
+533: {/if}
+21:47:45 [vite-plugin-svelte] src/routes/+page.svelte:50:2 Legacy mode is deprecated. Replace `$:` statements with `$de
+rived(...)` or `$effect(...)`
+https://svelte.dev/e/legacy_mode_deprecated
+48:   let reviewReason = '';
+49: 
+50:   $: role = user ? user.role : '';
+                                      ^
+51:   $: isSupervisor = role === 'supervisor';
+52:   $: isEscort = role === 'escort';
+✓ 162 modules transformed.
+rendering chunks...
+computing gzip size...
+.svelte-kit/output/client/_app/version.json                        0.03 kB │ gzip:  0.05 kB
+.svelte-kit/output/client/.vite/manifest.json                      3.42 kB │ gzip:  0.65 kB
+.svelte-kit/output/client/_app/immutable/assets/0.CGK8M9BN.css     0.54 kB │ gzip:  0.35 kB
+.svelte-kit/output/client/_app/immutable/assets/2.Vqe80h5H.css     6.22 kB │ gzip:  1.53 kB
+.svelte-kit/output/client/_app/immutable/chunks/BHxCWU7X.js        0.40 kB │ gzip:  0.29 kB
+.svelte-kit/output/client/_app/immutable/nodes/1.CNexIUPz.js       0.47 kB │ gzip:  0.30 kB
+.svelte-kit/output/client/_app/immutable/nodes/0.BcmutXyt.js       0.47 kB │ gzip:  0.34 kB
+.svelte-kit/output/client/_app/immutable/chunks/BLHzYMmx.js        1.18 kB │ gzip:  0.68 kB
+.svelte-kit/output/client/_app/immutable/chunks/wbPk3Yxo.js        1.37 kB │ gzip:  0.66 kB
+.svelte-kit/output/client/_app/immutable/chunks/BovDJRQd.js        1.71 kB │ gzip:  0.82 kB
+.svelte-kit/output/client/_app/immutable/chunks/B569xrIs.js        3.95 kB │ gzip:  1.88 kB
+.svelte-kit/output/client/_app/immutable/chunks/By_0GkAb.js        5.75 kB │ gzip:  2.82 kB
+.svelte-kit/output/client/_app/immutable/chunks/oib_PWYs.js        6.13 kB │ gzip:  2.84 kB
+.svelte-kit/output/client/_app/immutable/entry/app.DM12nF1P.js     7.09 kB │ gzip:  3.31 kB
+.svelte-kit/output/client/_app/immutable/entry/start.Dh-6UrdM.js  21.86 kB │ gzip:  8.58 kB
+.svelte-kit/output/client/_app/immutable/chunks/CAjFcIL8.js       28.84 kB │ gzip: 11.15 kB
+.svelte-kit/output/client/_app/immutable/nodes/2.D8wY_UZ2.js      34.98 kB │ gzip: 12.67 kB
+✓ built in 1.87s
+.svelte-kit/output/server/.vite/manifest.json                              3.38 kB
+.svelte-kit/output/server/_app/immutable/assets/_layout.CGK8M9BN.css       0.54 kB
+.svelte-kit/output/server/_app/immutable/assets/_page.Vqe80h5H.css         6.22 kB
+.svelte-kit/output/server/entries/pages/_layout.ts.js                      0.08 kB
+.svelte-kit/output/server/entries/pages/_layout.svelte.js                  0.16 kB
+.svelte-kit/output/server/env.js                                           0.23 kB
+.svelte-kit/output/server/chunks/shared-server.js                          0.28 kB
+.svelte-kit/output/server/internal.js                                      0.41 kB
+.svelte-kit/output/server/chunks/internal.js                               0.62 kB
+.svelte-kit/output/server/chunks/utils2.js                                 1.09 kB
+.svelte-kit/output/server/entries/endpoints/api/_...path_/_server.ts.js    1.11 kB
+.svelte-kit/output/server/entries/fallbacks/error.svelte.js                1.22 kB
+.svelte-kit/output/server/entries/pages/_page.svelte.js                    1.67 kB
+.svelte-kit/output/server/chunks/internal2.js                              3.12 kB
+.svelte-kit/output/server/chunks/exports.js                                5.59 kB
+.svelte-kit/output/server/chunks/attributes.js                             7.52 kB
+.svelte-kit/output/server/chunks/utils.js                                 34.22 kB
+.svelte-kit/output/server/remote-entry.js                                 37.10 kB
+.svelte-kit/output/server/index.js                                       132.44 kB
+.svelte-kit/output/server/chunks/root.js                                 140.92 kB
+✓ built in 9.89s
+
+Run npm run preview to preview your production build locally.
+
+> Using @sveltejs/adapter-node
+  ✔ done
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm he
+lp npmrc` for supported config options.
+
+> lihe-tour-starter@1.0.0 build
+> npm run build:server && vite build
+
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm he
+lp npmrc` for supported config options.
+
+> lihe-tour-starter@1.0.0 build:server
+> node scripts/build-server.mjs
+
+
+  dist\index.cjs  7.5kb
+
+Done in 12ms
+vite v7.3.8 building ssr environment for production...
+transforming...
+21:47:56 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:48:1 `{@const ...}` is deprecated in runes mode. Use de
+claration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+46: 
+47: {#if constructors[1]}
+48:   {@const Pyramid_0 = constructors[0]}
+                                          ^
+49:               <!-- svelte-ignore binding_property_non_reactive -->
+50:               <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params}>
+21:47:56 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:56:1 `{@const ...}` is deprecated in runes mode. Use de
+claration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+54: 
+55: {:else}
+56:   {@const Pyramid_0 = constructors[0]}
+                                          ^
+57:   <!-- svelte-ignore binding_property_non_reactive -->
+58:   <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params} />
+21:47:57 [vite-plugin-svelte] src/routes/+page.svelte:112:12 Using `on:submit` to listen to the submit event is depreca
+ted. Use the event attribute `onsubmit` instead
+https://svelte.dev/e/event_directive_deprecated
+110:       <h1>栎匣巡展 · 旧版点交簿</h1>
+111:       <p class="hint">旧桌面点交簿：6 箱 72 件，按展览筛选、备注、封签与当前屏导出。</p>
+112:       <form on:submit|preventDefault={doLogin} class="login-form">
+                                                   ^
+113:         <div class="field"><label for="login-username">账号</label><input id="login-username" type="text" bind:value
+={username} autocomplete="username" /></div>
+114:         <div class="field"><label for="login-password">密码</label><input id="login-password" type="password" bind:v
+alue={password} autocomplete="current-password" /></div>
+21:47:57 [vite-plugin-svelte] src/routes/+page.svelte:125:28 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+123:       <h1>栎匣巡展 · 旧版点交簿</h1>
+124:       <span>{user.name}</span>
+125:       <button type="button" on:click={doLogout}>退出</button>
+                                                    ^
+126:     </header>
+127:     <div class="filters">
+21:47:57 [vite-plugin-svelte] src/routes/+page.svelte:131:28 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+129:       <div class="field"><label for="filter-status">状态</label><select id="filter-status" bind:value={filterStatus}
+><option value="">全部</option><option value="open">待封</option><option value="sealed">已封</option><option value="pending_r
+eview">待复核</option><option value="received">已签收</option><option value="returned">退回补正</option></select></div>
+130:       <div class="field"><label for="filter-q">关键字</label><input id="filter-q" type="text" bind:value={filterQ} au
+tocomplete="off" /></div>
+131:       <button type="button" on:click={exportCurrentScreen}>导出当前屏 CSV</button>
+                                                               ^
+132:     </div>
+133:     <p class="hint" data-testid="legacy-count">当前筛选共 {totalItems} 行，当前屏显示 {visibleRows.length} 行。</p>
+21:47:57 [vite-plugin-svelte] src/routes/+page.svelte:144:36 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+142:               <span>封签码：{box.sealCode ?? '—'}</span>
+143:               <input type="text" aria-label={"封签码 " + box.code} bind:value={sealDrafts[box.id]} />
+144:               <button type="button" on:click={() => sealBox(box)} disabled={busy}>封签</button>
+                                                                      ^
+145:               <input type="text" aria-label={"点交备注 " + box.code} bind:value={noteDrafts[box.id]} />
+146:               <button type="button" on:click={() => saveNote(box)} disabled={busy}>保存备注</button>
+21:47:57 [vite-plugin-svelte] src/routes/+page.svelte:146:36 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+144:               <button type="button" on:click={() => sealBox(box)} disabled={busy}>封签</button>
+145:               <input type="text" aria-label={"点交备注 " + box.code} bind:value={noteDrafts[box.id]} />
+146:               <button type="button" on:click={() => saveNote(box)} disabled={busy}>保存备注</button>
+                                                                       ^
+147:             </td>
+148:           </tr>
+21:47:57 [vite-plugin-svelte] src/routes/+page.svelte:152:90 Using `on:change` to listen to the change event is depreca
+ted. Use the event attribute `onchange` instead
+https://svelte.dev/e/event_directive_deprecated
+150:             <tr>
+151:               <td>{box.code}</td><td>{item.code}</td><td>{item.name}</td>
+152:               <td><input type="checkbox" checked={checkedDrafts[item.id] ?? item.checked} on:change={(e) => { chec
+kedDrafts[item.id] = e.currentTarget.checked; checkedDrafts = { ...checkedDrafts }; }} /></td>
+                                                                                                                       
+                                                                                      ^
+153:               <td>{item.anomaly ? '异常' : '正常'}</td><td>{item.arrival}</td><td>{box.sealCode ?? '—'}</td><td>{box.n
+ote ?? '—'}</td>
+154:               <td>旧版</td>
+21:47:57 [vite-plugin-svelte] src/routes/+page.svelte:28:2 Legacy mode is deprecated. Replace `$:` statements with `$de
+rived(...)` or `$effect(...)`
+https://svelte.dev/e/legacy_mode_deprecated
+26:   let checkedDrafts: Record<string, boolean> = {};
+27: 
+28:   $: filteredBoxes = boxes.filter((b) =>
+        ^
+29:     (!filterTour || b.tourId === filterTour) &&
+30:     (!filterStatus || b.status === filterStatus) &&
+✓ 150 modules transformed.
+rendering chunks...
+vite v7.3.8 building client environment for production...
+transforming...
+21:48:03 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:48:1 `{@const ...}` is deprecated in runes mode. Use de
+claration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+46: 
+47: {#if constructors[1]}
+48:   {@const Pyramid_0 = constructors[0]}
+                                          ^
+49:               <!-- svelte-ignore binding_property_non_reactive -->
+50:               <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params}>
+21:48:03 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:56:1 `{@const ...}` is deprecated in runes mode. Use de
+claration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+54: 
+55: {:else}
+56:   {@const Pyramid_0 = constructors[0]}
+                                          ^
+57:   <!-- svelte-ignore binding_property_non_reactive -->
+58:   <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params} />
+21:48:05 [vite-plugin-svelte] src/routes/+page.svelte:112:12 Using `on:submit` to listen to the submit event is depreca
+ted. Use the event attribute `onsubmit` instead
+https://svelte.dev/e/event_directive_deprecated
+110:       <h1>栎匣巡展 · 旧版点交簿</h1>
+111:       <p class="hint">旧桌面点交簿：6 箱 72 件，按展览筛选、备注、封签与当前屏导出。</p>
+112:       <form on:submit|preventDefault={doLogin} class="login-form">
+                                                   ^
+113:         <div class="field"><label for="login-username">账号</label><input id="login-username" type="text" bind:value
+={username} autocomplete="username" /></div>
+114:         <div class="field"><label for="login-password">密码</label><input id="login-password" type="password" bind:v
+alue={password} autocomplete="current-password" /></div>
+21:48:05 [vite-plugin-svelte] src/routes/+page.svelte:125:28 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+123:       <h1>栎匣巡展 · 旧版点交簿</h1>
+124:       <span>{user.name}</span>
+125:       <button type="button" on:click={doLogout}>退出</button>
+                                                    ^
+126:     </header>
+127:     <div class="filters">
+21:48:05 [vite-plugin-svelte] src/routes/+page.svelte:131:28 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+129:       <div class="field"><label for="filter-status">状态</label><select id="filter-status" bind:value={filterStatus}
+><option value="">全部</option><option value="open">待封</option><option value="sealed">已封</option><option value="pending_r
+eview">待复核</option><option value="received">已签收</option><option value="returned">退回补正</option></select></div>
+130:       <div class="field"><label for="filter-q">关键字</label><input id="filter-q" type="text" bind:value={filterQ} au
+tocomplete="off" /></div>
+131:       <button type="button" on:click={exportCurrentScreen}>导出当前屏 CSV</button>
+                                                               ^
+132:     </div>
+133:     <p class="hint" data-testid="legacy-count">当前筛选共 {totalItems} 行，当前屏显示 {visibleRows.length} 行。</p>
+21:48:05 [vite-plugin-svelte] src/routes/+page.svelte:144:36 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+142:               <span>封签码：{box.sealCode ?? '—'}</span>
+143:               <input type="text" aria-label={"封签码 " + box.code} bind:value={sealDrafts[box.id]} />
+144:               <button type="button" on:click={() => sealBox(box)} disabled={busy}>封签</button>
+                                                                      ^
+145:               <input type="text" aria-label={"点交备注 " + box.code} bind:value={noteDrafts[box.id]} />
+146:               <button type="button" on:click={() => saveNote(box)} disabled={busy}>保存备注</button>
+21:48:05 [vite-plugin-svelte] src/routes/+page.svelte:146:36 Using `on:click` to listen to the click event is deprecate
+d. Use the event attribute `onclick` instead
+https://svelte.dev/e/event_directive_deprecated
+144:               <button type="button" on:click={() => sealBox(box)} disabled={busy}>封签</button>
+145:               <input type="text" aria-label={"点交备注 " + box.code} bind:value={noteDrafts[box.id]} />
+146:               <button type="button" on:click={() => saveNote(box)} disabled={busy}>保存备注</button>
+                                                                       ^
+147:             </td>
+148:           </tr>
+21:48:05 [vite-plugin-svelte] src/routes/+page.svelte:152:90 Using `on:change` to listen to the change event is depreca
+ted. Use the event attribute `onchange` instead
+https://svelte.dev/e/event_directive_deprecated
+150:             <tr>
+151:               <td>{box.code}</td><td>{item.code}</td><td>{item.name}</td>
+152:               <td><input type="checkbox" checked={checkedDrafts[item.id] ?? item.checked} on:change={(e) => { chec
+kedDrafts[item.id] = e.currentTarget.checked; checkedDrafts = { ...checkedDrafts }; }} /></td>
+                                                                                                                       
+                                                                                      ^
+153:               <td>{item.anomaly ? '异常' : '正常'}</td><td>{item.arrival}</td><td>{box.sealCode ?? '—'}</td><td>{box.n
+ote ?? '—'}</td>
+154:               <td>旧版</td>
+21:48:05 [vite-plugin-svelte] src/routes/+page.svelte:28:2 Legacy mode is deprecated. Replace `$:` statements with `$de
+rived(...)` or `$effect(...)`
+https://svelte.dev/e/legacy_mode_deprecated
+26:   let checkedDrafts: Record<string, boolean> = {};
+27: 
+28:   $: filteredBoxes = boxes.filter((b) =>
+        ^
+29:     (!filterTour || b.tourId === filterTour) &&
+30:     (!filterStatus || b.status === filterStatus) &&
+✓ 162 modules transformed.
+rendering chunks...
+computing gzip size...
+.svelte-kit/output/client/_app/version.json                        0.03 kB │ gzip:  0.05 kB
+.svelte-kit/output/client/.vite/manifest.json                      3.42 kB │ gzip:  0.65 kB
+.svelte-kit/output/client/_app/immutable/assets/0.CGK8M9BN.css     0.54 kB │ gzip:  0.35 kB
+.svelte-kit/output/client/_app/immutable/assets/2.B_Q85Ejk.css     2.00 kB │ gzip:  0.65 kB
+.svelte-kit/output/client/_app/immutable/chunks/C49Gv65P.js        0.40 kB │ gzip:  0.29 kB
+.svelte-kit/output/client/_app/immutable/nodes/1.5owqkiSU.js       0.47 kB │ gzip:  0.30 kB
+.svelte-kit/output/client/_app/immutable/nodes/0.CwNp7HFk.js       0.47 kB │ gzip:  0.33 kB
+.svelte-kit/output/client/_app/immutable/chunks/CbZx6KX2.js        1.18 kB │ gzip:  0.67 kB
+.svelte-kit/output/client/_app/immutable/chunks/wbPk3Yxo.js        1.37 kB │ gzip:  0.66 kB
+.svelte-kit/output/client/_app/immutable/chunks/CMkPt97M.js        1.71 kB │ gzip:  0.82 kB
+.svelte-kit/output/client/_app/immutable/chunks/B5nZUwVG.js        4.00 kB │ gzip:  1.89 kB
+.svelte-kit/output/client/_app/immutable/chunks/CrPMb7_R.js        5.75 kB │ gzip:  2.81 kB
+.svelte-kit/output/client/_app/immutable/chunks/9uBt82IQ.js        6.13 kB │ gzip:  2.84 kB
+.svelte-kit/output/client/_app/immutable/entry/app.Dm_GtBp-.js     7.09 kB │ gzip:  3.32 kB
+.svelte-kit/output/client/_app/immutable/nodes/2.dDnLF6R9.js      18.56 kB │ gzip:  7.77 kB
+.svelte-kit/output/client/_app/immutable/entry/start.CTSmklue.js  21.86 kB │ gzip:  8.58 kB
+.svelte-kit/output/client/_app/immutable/chunks/BgbTjrh_.js       28.77 kB │ gzip: 11.12 kB
+✓ built in 3.41s
+.svelte-kit/output/server/.vite/manifest.json                              3.38 kB
+.svelte-kit/output/server/_app/immutable/assets/_layout.CGK8M9BN.css       0.54 kB
+.svelte-kit/output/server/_app/immutable/assets/_page.B_Q85Ejk.css         2.00 kB
+.svelte-kit/output/server/entries/pages/_layout.ts.js                      0.08 kB
+.svelte-kit/output/server/entries/pages/_layout.svelte.js                  0.16 kB
+.svelte-kit/output/server/env.js                                           0.23 kB
+.svelte-kit/output/server/chunks/shared-server.js                          0.28 kB
+.svelte-kit/output/server/internal.js                                      0.41 kB
+.svelte-kit/output/server/chunks/internal.js                               0.62 kB
+.svelte-kit/output/server/chunks/utils2.js                                 1.09 kB
+.svelte-kit/output/server/entries/endpoints/api/_...path_/_server.ts.js    1.11 kB
+.svelte-kit/output/server/entries/fallbacks/error.svelte.js                1.22 kB
+.svelte-kit/output/server/entries/pages/_page.svelte.js                    1.79 kB
+.svelte-kit/output/server/chunks/internal2.js                              3.12 kB
+.svelte-kit/output/server/chunks/exports.js                                5.59 kB
+.svelte-kit/output/server/chunks/attributes.js                             7.52 kB
+.svelte-kit/output/server/chunks/utils.js                                 34.22 kB
+.svelte-kit/output/server/remote-entry.js                                 37.10 kB
+.svelte-kit/output/server/index.js                                       132.44 kB
+.svelte-kit/output/server/chunks/root.js                                 140.92 kB
+✓ built in 21.09s
+
+Run npm run preview to preview your production build locally.
+
+> Using @sveltejs/adapter-node
+  ✔ done
