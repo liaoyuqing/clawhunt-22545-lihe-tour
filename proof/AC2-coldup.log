@@ -1,0 +1,10 @@
+seed_sha256 reference=88e433a73415ebdb902e4cf94c0714c90a26299a28a426802488c6d3adceec14 starter=88e433a73415ebdb902e4cf94c0714c90a26299a28a426802488c6d3adceec14 equal=true
+[cold-1] api started port=19310 dataDir=E:\Temp\lihe-coldup-my76dqf4-sgb3is
+[cold-1] digest=87ee281557bfd47f19607a5a33b013e369f06d519eb0c931885406584608ae20 boxes=6 items=12 audits=0
+[restart] note write status=200 code=ok
+[restart] api started port=19310 dataDir=E:\Temp\lihe-coldup-my76dqf4-sgb3is
+[restart] note_kept=true audit_events=1
+[cold-2] api started port=19310 dataDir=E:\Temp\lihe-coldup-my76dqf4-sgb3is
+[cold-2] digest=87ee281557bfd47f19607a5a33b013e369f06d519eb0c931885406584608ae20 boxes=6 items=12 audits=0
+digests_equal=true
+COLDUP_OK runs=2 digest=87ee281557bfd47f19607a5a33b013e369f06d519eb0c931885406584608ae20 seed_sha256=88e433a73415ebdb902e4cf94c0714c90a26299a28a426802488c6d3adceec14 restart_note_kept=true

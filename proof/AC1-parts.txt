@@ -1,0 +1,39 @@
+OK   taskbook/TASK.md
+OK   taskbook/CHANGES.md 三轮
+OK   taskbook/CONTRACT.md 接口契约
+OK   taskbook/ACCEPTANCE.md
+OK   taskbook files=4
+OK   starter-workspace 可启动文件
+OK   starter 缺陷: 整表拉取
+OK   starter 缺陷: 信任客户端时间/清单
+OK   starter 缺陷: 只导出当前屏
+OK   starter 缺陷: 手机溢出
+OK   starter 种子 6 箱 x 12 件 = 72
+OK   reference-solution 源码齐套
+OK   reference 服务端: 幂等/事务/审计/权限
+OK   reference 种子与 starter 一致
+OK   verifier/run.ts
+OK   verifier/README.md
+OK   verifier/review-independence.md
+OK   verifier/rubric.json >=50 条是/否 :: items=58
+OK   verifier 不导入参考解服务端源码
+OK   opposition 设施存在
+OK   provenance/ASSETS.csv
+OK   provenance/sbom.cdx.json
+OK   licenses/ 目录
+OK   LICENSE / LICENSE-CONTENT / NOTICE
+OK   evidence proof/AC2-coldup.log :: bytes=902
+OK   evidence proof/AC2-smoke-legacy.log :: bytes=487
+OK   evidence proof/AC3-results.json :: bytes=34933
+OK   evidence proof/AC3-review.txt :: bytes=1591
+OK   evidence proof/AC4-opposition.json :: bytes=6639
+OK   evidence proof/AC5-rights.txt :: bytes=1922
+OK   evidence/screenshots >=3 PNG :: png=9
+OK   README.md
+OK   Makefile 目标
+OK   nonempty proof/AC2-coldup.log :: chars=902
+OK   nonempty proof/AC2-smoke-legacy.log :: chars=395
+OK   nonempty proof/AC4-opposition.json :: chars=5651
+OK   nonempty proof/AC3-results.json :: chars=28521
+
+PARTS_OK taskbook=4 starter=yes reference=yes verifier=yes rubric=58 provenance=yes screenshots=9

@@ -1,0 +1,3 @@
+Package: lihe-tour-reference@1.0.0
+Declared license: UNKNOWN
+License text not shipped in the npm package; see the package repository for full text.

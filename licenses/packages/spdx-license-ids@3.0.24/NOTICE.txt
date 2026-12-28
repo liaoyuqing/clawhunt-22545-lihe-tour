@@ -1,0 +1,3 @@
+Package: spdx-license-ids@3.0.24
+Declared license: CC0-1.0
+License text not shipped in the npm package; see the package repository for full text.

@@ -1,0 +1,79 @@
+{
+  "capturedAt": "2026-12-28T12:40:33.432Z",
+  "node": "v22.22.2",
+  "app": "reference-solution",
+  "shots": [
+    {
+      "file": "evidence/screenshots/gold-login-1440.png",
+      "viewport": "1440x900",
+      "role": "anonymous",
+      "screen": "登录页",
+      "bytes": 24325,
+      "sha256Prefix": "077536ba488f5c65"
+    },
+    {
+      "file": "evidence/screenshots/gold-supervisor-1440-review.png",
+      "viewport": "1440x900",
+      "role": "supervisor",
+      "screen": "主管：待复核箱与并排复核面板（装箱核对/封签/到达差异）",
+      "bytes": 179566,
+      "sha256Prefix": "4c99c4d3c0fc493c"
+    },
+    {
+      "file": "evidence/screenshots/gold-supervisor-1440.png",
+      "viewport": "1440x900",
+      "role": "supervisor",
+      "screen": "主管：箱列表、A 箱明细、审计与导出",
+      "bytes": 131194,
+      "sha256Prefix": "d3c83dc4b423a04a"
+    },
+    {
+      "file": "evidence/screenshots/gold-escort-768.png",
+      "viewport": "768x1024",
+      "role": "escort",
+      "screen": "押运员：A 箱部分核对、异常标记与封签码输入",
+      "bytes": 98572,
+      "sha256Prefix": "9b5a86ec072ee801"
+    },
+    {
+      "file": "evidence/screenshots/gold-escort-1024.png",
+      "viewport": "1024x768",
+      "role": "escort",
+      "screen": "押运员：A 箱部分核对、异常标记与封签码输入",
+      "bytes": 92353,
+      "sha256Prefix": "2e64e6f01aad2802"
+    },
+    {
+      "file": "evidence/screenshots/gold-receiver-360.png",
+      "viewport": "360x740",
+      "role": "receiver",
+      "screen": "接收员：已封 B 箱的扫码核对与逐件到达登记",
+      "bytes": 43618,
+      "sha256Prefix": "9875d08f2b44b8c3"
+    },
+    {
+      "file": "evidence/screenshots/gold-receiver-390-frozen.png",
+      "viewport": "390x844",
+      "role": "receiver",
+      "screen": "接收员：C 箱差异冻结待复核提示",
+      "bytes": 49575,
+      "sha256Prefix": "f2fbb80d6b503ef4"
+    },
+    {
+      "file": "evidence/screenshots/gold-receiver-430.png",
+      "viewport": "430x932",
+      "role": "receiver",
+      "screen": "接收员：B 箱清单与到达操作（430 宽）",
+      "bytes": 59343,
+      "sha256Prefix": "5d23d1ce1808ce0d"
+    },
+    {
+      "file": "evidence/screenshots/legacy-390-overflow.png",
+      "viewport": "390x844",
+      "role": "escort",
+      "screen": "旧版：固定宽表格在 390 宽手机上的横向溢出缺陷",
+      "bytes": 44886,
+      "sha256Prefix": "efdb371a07fcb18e"
+    }
+  ]
+}

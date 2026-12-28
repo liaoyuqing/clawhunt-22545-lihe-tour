@@ -1,0 +1,35 @@
+OK   LICENSE (MIT code)
+OK   LICENSE-CONTENT.md (CC BY 4.0 content)
+OK   NOTICE.md (合成数据声明)
+OK   种子 6 箱 x 12 件 = 72
+OK   种子 ID/件码/名称唯一 :: ids=72 codes=72 names=72
+OK   种子仅 4 个合成账号 + 5 个差异代码
+OK   种子不含外部 URL/真实凭据模式
+OK   starter/reference 种子逐字节一致
+OK   种子可由生成器复现（同哈希） :: sha256=88e433a73415ebdb902e4cf94c0714c90a26299a28a426802488c6d3adceec14
+OK   ASSETS.csv 记录自创资产 >= 60 :: rows=352
+OK   ASSETS.csv 每条哈希与文件一致 :: rows=352 badHash=0 missing=0 nodeModulesRows=0
+OK   ASSETS.csv 种子哈希对应生成器
+OK   ASSETS.csv 字段含作者/日期/来源/许可/ai_training/derivative_allowed
+OK   SBOM CycloneDX 组件 >= 150 :: components=202
+OK   SBOM 覆盖全部直接依赖 :: direct=12 missing=
+OK   SBOM 每组件都有声明许可字段
+OK   licenses/packages 许可目录 >= 100 :: dirs=202
+OK   licenses README 与 THIRD_PARTY_NOTICES
+OK   全仓无平台密钥/令牌/敏感授权头/私钥/云凭据模式
+OK   文档/证据卫生：无回环地址、裸 IP、40 位 sha、未完成词
+OK   证据存在 proof/AC1-parts.txt
+OK   证据存在 proof/AC2-coldup.log
+OK   证据存在 proof/AC2-smoke-legacy.log
+OK   证据存在 proof/AC3-results.json
+OK   证据存在 proof/AC3-review.txt
+OK   证据存在 proof/AC4-opposition.json
+OK   AC1 PARTS_OK
+OK   AC2 COLDUP_OK
+OK   AC2 SMOKE_LEGACY_OK
+OK   AC3 结果全部通过且 rubric 全为是 :: passed=53/53 rubric=58/58
+OK   AC4 8 反例全拒 + 2 正解全过
+OK   evidence 截图 >= 3 张 :: png=9
+OK   run-logs 干净克隆实测日志存在 :: node20-build-gold.log,node20-build-starter.log,node20-verify-results.log,node20-verify-run.log
+
+RIGHTS_CLEAR assets=352 sbom=202 license_dirs=202 seed_sha256=88e433a73415ebdb902e4cf94c0714c90a26299a28a426802488c6d3adceec14 secret_hits=0 hygiene_hits=0 proofs=6

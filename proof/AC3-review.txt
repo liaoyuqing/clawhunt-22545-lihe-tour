@@ -1,0 +1,11 @@
+AC3 验证器设计复核结论（proof/AC3-review.txt）
+
+1. 设计依据：taskbook/TASK.md、CHANGES.md、CONTRACT.md、ACCEPTANCE.md；黑盒 HTTP + Playwright 三视口，不导入参考解服务端源码。
+2. 套件规模：完整运行 52 项检查；追加 300 秒压测后 53 项；rubric 58 条是/否问题逐条映射到检查。
+3. 参考解（gold）：52/52 通过，rubric 58/58 allYes=true，退出码 0（追加 300 秒压测后见 proof/AC3-results.json 的最终版本）。
+4. 旧版（starter）：3/52 通过、49 项失败，退出码 1，证明待解缺陷真实存在且检查可区分。
+5. 反例门禁：REJECT_8/8；N1→G1-authz、N2→G2-idempotent、N3→G3-checklist、N4→G4-server-time、N5→G5-phone-diff-visible、N6→G6-locked-after-seal、N7→G7-no-premature-receive/G8-audit-append、N8→G8-audit-append。
+6. 等价正确实现（命令账本）：52/52 通过，rubric 58/58 allYes=true，退出码 0。
+7. 结论：功能、回归、权限、并发幂等、差异冻结、只增审计、三视口交互、可访问性与性能均有独立可复跑检查；正例通过、旧版与 8 反例被拒、等价实现通过。
+8. 已知限制：验证器与参考解为同一交付代理编写（非第二位工程师）；真实 GCP/Firestore 未部署；性能为本地实测。
+9. 证据：verifier/README.md、verifier/review-independence.md、verifier/rubric.json、proof/AC3-results.json、proof/starter-verifier.json、proof/AC4-opposition.json、proof/AC4-opposition.log、proof/alt-command-ledger-results.json、evidence/perf-soak.json。

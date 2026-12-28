@@ -1,0 +1,20 @@
+{
+  "seconds": 300,
+  "concurrency": 30,
+  "requests": 39291,
+  "ok": 39291,
+  "nonOk": 0,
+  "status5xx": 0,
+  "rps": 131,
+  "p50Ms": 210.8,
+  "p95Ms": 350.3,
+  "p99Ms": 615.6,
+  "maxMs": 3509.7,
+  "avgMs": 229.1,
+  "thresholdP95Ms": 1200,
+  "pass": true,
+  "statusCounts": {
+    "200": 39291
+  },
+  "sampleErrors": []
+}

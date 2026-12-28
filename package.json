@@ -1,0 +1,27 @@
+{
+  "name": "lihe-tour-taskpack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "栎匣巡展：箱件封签点交台 —— Serverless 函数·跨端适配题包（初始工程、参考解、独立 verifier、授权与证据）",
+  "workspaces": [
+    "starter-workspace",
+    "reference-solution",
+    "verifier"
+  ],
+  "scripts": {
+    "seed": "node scripts/generate-seed.mjs",
+    "part-audit": "node scripts/part-audit.mjs",
+    "rights-audit": "node scripts/rights-audit.mjs",
+    "provenance": "node scripts/provenance.mjs",
+    "build": "npm run build -w reference-solution && npm run build -w starter-workspace",
+    "verify": "npm run verify -w verifier",
+    "cold-up": "node tool/task.mjs cold-up",
+    "smoke-legacy": "node tool/task.mjs smoke-legacy",
+    "opposition-gate": "node verifier/opposition/run-opposition.mjs",
+    "tasks": "node tool/task.mjs help"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

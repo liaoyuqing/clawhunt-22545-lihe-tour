@@ -1,0 +1,3 @@
+Package: sirv@3.0.2
+Declared license: MIT
+License text not shipped in the npm package; see the package repository for full text.

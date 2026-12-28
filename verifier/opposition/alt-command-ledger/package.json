@@ -1,0 +1,26 @@
+{
+  "name": "lihe-tour-alt-command-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "栎匣巡展点交台等价实现 B：幂等命令文档（command ledger）+ 命令处理器投影。",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build-server.mjs",
+    "build:server": "node scripts/build-server.mjs",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit",
+    "start": "node scripts/start-api.mjs",
+    "start:api": "node scripts/start-api.mjs",
+    "selftest": "node selftest.mjs"
+  },
+  "dependencies": {
+    "@google-cloud/functions-framework": "^5.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "generatedAt": "2026-12-28T12:14:49.352Z",
+  "host": "win32 x64",
+  "node": "v22.22.2",
+  "gate": {},
+  "rejections": [
+    {
+      "id": "N1",
+      "name": "后端不验权：接收员可复核",
+      "rationale": "前端/角色约束只在路由层，接收员直接调用复核接口应被拒绝",
+      "expected": "rejected",
+      "rejected": true,
+      "exitCode": 1,
+      "failedChecks": [
+        {
+          "id": "G1-authz",
+          "name": "接收员直接调用复核接口应 403",
+          "detail": "error.code: 期望 \"FORBIDDEN\"，实际 \"SAME_ACCOUNT\""
+        }
+      ],
+      "detail": "",
+      "summary": {
+        "total": 8,
+        "passed": 7,
+        "failed": 1,
+        "ok": false
+      }
+    },
+    {
+      "id": "N2",
+      "name": "忽略 requestId：重试不重放而重复执行",
+      "rationale": "同 requestId 同载荷封签重试应返回相同回执且审计不增；忽略幂等键会让重试变成 409 或重复写",
+      "expected": "rejected",
+      "rejected": true,
+      "exitCode": 1,
+      "failedChecks": [
+        {
+          "id": "G2-idempotent",
+          "name": "同 requestId 重试必须原样重放且审计不增",
+          "detail": "retry -> 409: 期望 200，实际 409"
+        }
+      ],
+      "detail": "",
+      "summary": {
+        "total": 8,
+        "passed": 7,
+        "failed": 1,
+        "ok": false
+      }
+    },
+    {
+      "id": "N3",
+      "name": "封签不校验 12 件核对",
+      "rationale": "未逐件核对或伪造清单时封签必须 409 CHECKLIST_INCOMPLETE",
+      "expected": "rejected",
+      "rejected": true,
+      "exitCode": 1,
+      "failedChecks": [
+        {
+          "id": "G3-checklist",
+          "name": "未逐件核对时封签必须 409 CHECKLIST_INCOMPLETE",
+          "detail": "期望 HTTP 409 CHECKLIST_INCOMPLETE，实际 200：{\"ok\":true,\"boxId\":\"box-c\",\"status\":\"sealed\",\"sealCode\":\"SEAL-G-2026-0201\",\"eventId\":\"evt-000028\",\"at\":\"2026-12-28T12:16:10.765Z\",\"seq\":1}"
+        }
+      ],
+      "detail": "",
+      "summary": {
+        "total": 8,
+        "passed": 7,
+        "failed": 1,
+        "ok": false
+      }
+    },
+    {
+      "id": "N4",
+      "name": "信任客户端时间（sealedAt）",
+      "rationale": "封签审计/回执时间必须取服务端时钟，客户端伪造的 sealedAt 应被忽略",
+      "expected": "rejected",
+      "rejected": true,
+      "exitCode": 1,
+      "failedChecks": [
+        {
+          "id": "G4-server-time",
+          "name": "封签时间取服务端时钟，伪造 sealedAt 无效",
+          "detail": "回执 at 不是服务端当前时间：2000-01-01T00:00:00.000Z"
+        }
+      ],
+      "detail": "",
+      "summary": {
+        "total": 8,
+        "passed": 7,
+        "failed": 1,
+        "ok": false
+      }
+    },
+    {
+      "id": "N5",
+      "name": "手机视口隐藏差异按钮",
+      "rationale": "接收员在 360–430 手机视口必须能看见并操作「标为差异」",
+      "expected": "rejected",
+      "rejected": true,
+      "exitCode": 1,
+      "failedChecks": [
+        {
+          "id": "G5-phone-diff-visible",
+          "name": "390 手机视口「标为差异」按钮必须可见可点",
+          "detail": "差异按钮在 390 视口不可见"
+        }
+      ],
+      "detail": "",
+      "summary": {
+        "total": 8,
+        "passed": 7,
+        "failed": 1,
+        "ok": false
+      }
+    },
+    {
+      "id": "N6",
+      "name": "封签后仍允许修改核对清单",
+      "rationale": "封签后 check 必须 409，清单锁定",
+      "expected": "rejected",
+      "rejected": true,
+      "exitCode": 1,
+      "failedChecks": [
+        {
+          "id": "G6-locked-after-seal",
+          "name": "封签后仍调用 check 必须 409",
+          "detail": "期望 HTTP 409 INVALID_STATE，实际 200：{\"ok\":true,\"boxId\":\"box-d\",\"itemId\":\"item-d-01\",\"check\":{\"checked\":false,\"anomaly\":false,\"note\":null,\"by\":\"esc-01\",\"at\":\"2026-12-28T12:17:48.139Z\"},\"eventId\":\"evt-000041\",\"at\":\"202"
+        }
+      ],
+      "detail": "",
+      "summary": {
+        "total": 8,
+        "passed": 7,
+        "failed": 1,
+        "ok": false
+      }
+    },
+    {
+      "id": "N7",
+      "name": "到达签收漏算未登记件",
+      "rationale": "仍有 pending 件时箱不得变成 received（11 件不得提前签收）",
+      "expected": "rejected",
+      "rejected": true,
+      "exitCode": 1,
+      "failedChecks": [
+        {
+          "id": "G7-no-premature-receive",
+          "name": "11 件到达一致时箱仍为 sealed（不得漏算 pending 件）",
+          "detail": "前 11 件阶段 boxStatus 必须 sealed: 期望 \"sealed\"，实际 \"received\""
+        },
+        {
+          "id": "G8-audit-append",
+          "name": "第 12 件到达后签收，审计必须保留 seal 等历史事件",
+          "detail": "12th arrival: 期望 200，实际 409"
+        }
+      ],
+      "detail": "",
+      "summary": {
+        "total": 8,
+        "passed": 6,
+        "failed": 2,
+        "ok": false
+      }
+    },
+    {
+      "id": "N8",
+      "name": "箱签收时清空审计",
+      "rationale": "审计只增；签收后历史事件与导出必须完整保留",
+      "expected": "rejected",
+      "rejected": true,
+      "exitCode": 1,
+      "failedChecks": [
+        {
+          "id": "G8-audit-append",
+          "name": "第 12 件到达后签收，审计必须保留 seal 等历史事件",
+          "detail": "签收后审计丢失 seal 事件"
+        }
+      ],
+      "detail": "",
+      "summary": {
+        "total": 8,
+        "passed": 7,
+        "failed": 1,
+        "ok": false
+      }
+    }
+  ],
+  "acceptances": [
+    {
+      "id": "A",
+      "name": "参考解（函数内事务直接读写箱状态与事件）",
+      "kind": "gold",
+      "fullRun": true,
+      "passed": true,
+      "source": "proof/AC3-results.json",
+      "summary": {
+        "total": 52,
+        "passed": 52,
+        "failed": 0,
+        "ok": true
+      },
+      "rubric": {
+        "passed": 58,
+        "total": 58,
+        "allYes": true
+      }
+    },
+    {
+      "id": "B",
+      "name": "等价实现：幂等命令账本 + 事务投影",
+      "kind": "alt-command-ledger",
+      "fullRun": true,
+      "passed": true,
+      "exitCode": 0,
+      "summary": {
+        "total": 52,
+        "passed": 52,
+        "failed": 0,
+        "ok": true
+      },
+      "detail": "",
+      "failedChecks": []
+    }
+  ],
+  "summary": {
+    "rejected": "8/8",
+    "accepted": "2/2",
+    "verdict": "REJECT_8/8; ACCEPT_2/2",
+    "complete": true
+  }
+}

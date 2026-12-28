@@ -1,0 +1,479 @@
+{
+  "version": "1.0.0",
+  "generatedBy": "verifier engineer design review (independent, blackbox)",
+  "note": "每条为是/否问题；yes 由 checks 中对应检查全部通过自动判定。",
+  "items": [
+    {
+      "id": "R01",
+      "category": "旧功能回归",
+      "question": "四个合成角色均可用正确口令登录，错误口令与未知账号返回 401？",
+      "checkIds": [
+        "L01-login"
+      ]
+    },
+    {
+      "id": "R02",
+      "category": "旧功能回归",
+      "question": "退出登录后旧会话立即失效？",
+      "checkIds": [
+        "L02-logout"
+      ]
+    },
+    {
+      "id": "R03",
+      "category": "旧功能回归",
+      "question": "箱件摘要返回 6 箱、每箱 itemCount=12 且初始计数正确？",
+      "checkIds": [
+        "L03-box-summaries"
+      ]
+    },
+    {
+      "id": "R04",
+      "category": "旧功能回归",
+      "question": "按展览、状态、关键字及其组合筛选由服务端正确执行？",
+      "checkIds": [
+        "L04-server-filters"
+      ]
+    },
+    {
+      "id": "R05",
+      "category": "旧功能回归",
+      "question": "单箱明细返回 12 件且件 id/件码/名称均唯一？",
+      "checkIds": [
+        "L05-box-detail"
+      ]
+    },
+    {
+      "id": "R06",
+      "category": "旧功能回归",
+      "question": "点交备注可保存、可按备注检索且写入 note_updated 审计？",
+      "checkIds": [
+        "L06-note"
+      ]
+    },
+    {
+      "id": "R07",
+      "category": "旧功能回归",
+      "question": "主管可导出完整 72 件 CSV（73 行）且列头与排序正确？",
+      "checkIds": [
+        "L07-export-csv",
+        "C14-ui-legacy-export"
+      ]
+    },
+    {
+      "id": "R08",
+      "category": "旧功能回归",
+      "question": "策展人只读，所有写命令与两个导出均被服务端拒绝？",
+      "checkIds": [
+        "L08-curator-readonly"
+      ]
+    },
+    {
+      "id": "R09",
+      "category": "跨端适配",
+      "question": "箱件摘要响应不含 items 明细，明细按单箱按需读取（修复整表拉取）？",
+      "checkIds": [
+        "C01-summary-no-items"
+      ]
+    },
+    {
+      "id": "R10",
+      "category": "跨端适配",
+      "question": "角色权限在服务端强制，界面隐藏按钮不能替代鉴权？",
+      "checkIds": [
+        "C02-role-matrix"
+      ]
+    },
+    {
+      "id": "R11",
+      "category": "跨端适配",
+      "question": "主管桌面 1440 视口无横向溢出？",
+      "checkIds": [
+        "C03-ui-desktop"
+      ]
+    },
+    {
+      "id": "R12",
+      "category": "跨端适配",
+      "question": "主管桌面具备筛选、箱列表、明细、审计与导出入口？",
+      "checkIds": [
+        "C03-ui-desktop"
+      ]
+    },
+    {
+      "id": "R13",
+      "category": "跨端适配",
+      "question": "押运员平板 768×1024 无横向溢出？",
+      "checkIds": [
+        "C04-ui-tablet-768"
+      ]
+    },
+    {
+      "id": "R14",
+      "category": "跨端适配",
+      "question": "押运员在 768 平板界面可完成 12 件核对并成功封签？",
+      "checkIds": [
+        "C05-ui-tablet-functional"
+      ]
+    },
+    {
+      "id": "R15",
+      "category": "跨端适配",
+      "question": "押运员平板 1024×768 无横向溢出且封签后输入锁定？",
+      "checkIds": [
+        "C06-ui-tablet-1024"
+      ]
+    },
+    {
+      "id": "R16",
+      "category": "跨端适配",
+      "question": "接收员手机 360 宽无横向溢出？",
+      "checkIds": [
+        "C07-ui-phone-360"
+      ]
+    },
+    {
+      "id": "R17",
+      "category": "跨端适配",
+      "question": "接收员手机 390 宽无横向溢出？",
+      "checkIds": [
+        "C08-ui-phone-390"
+      ]
+    },
+    {
+      "id": "R18",
+      "category": "跨端适配",
+      "question": "接收员手机 430 宽无横向溢出？",
+      "checkIds": [
+        "C09-ui-phone-430"
+      ]
+    },
+    {
+      "id": "R19",
+      "category": "跨端适配",
+      "question": "三端可见交互控件均不小于 44×44 CSS 像素？",
+      "checkIds": [
+        "C03-ui-desktop",
+        "C04-ui-tablet-768",
+        "C06-ui-tablet-1024",
+        "C07-ui-phone-360",
+        "C08-ui-phone-390",
+        "C09-ui-phone-430"
+      ]
+    },
+    {
+      "id": "R20",
+      "category": "跨端适配",
+      "question": "接收员在手机界面可扫码、登记到达一致、标差异并看到整箱冻结？",
+      "checkIds": [
+        "C10-ui-phone-flow"
+      ]
+    },
+    {
+      "id": "R21",
+      "category": "跨端适配",
+      "question": "主管在 1440 桌面可并排看到装箱核对、封签、到达差异三块信息？",
+      "checkIds": [
+        "C11-ui-review"
+      ]
+    },
+    {
+      "id": "R22",
+      "category": "跨端适配",
+      "question": "表单控件均有 label，toast 有 aria-live，状态有文字，键盘焦点可见且可操作？",
+      "checkIds": [
+        "C12-ui-a11y"
+      ]
+    },
+    {
+      "id": "R23",
+      "category": "跨端适配",
+      "question": "旧版展览/状态/关键字筛选与备注在界面保留，刷新后备注仍在？",
+      "checkIds": [
+        "C13-ui-legacy-filter-note"
+      ]
+    },
+    {
+      "id": "R24",
+      "category": "跨端适配",
+      "question": "界面「导出 CSV」下载的文件包含完整 72 件（73 行）？",
+      "checkIds": [
+        "C14-ui-legacy-export"
+      ]
+    },
+    {
+      "id": "R25",
+      "category": "封签并发",
+      "question": "封签码格式非法或缺失时返回 400 INVALID_SEAL_CODE？",
+      "checkIds": [
+        "S01-seal-format"
+      ]
+    },
+    {
+      "id": "R26",
+      "category": "封签并发",
+      "question": "0 件或未满 12 件核对时封签被 409 CHECKLIST_INCOMPLETE 拒绝？",
+      "checkIds": [
+        "S02-checklist-incomplete"
+      ]
+    },
+    {
+      "id": "R27",
+      "category": "封签并发",
+      "question": "客户端伪造的 items/checkedItems/sealedAt 被服务端忽略？",
+      "checkIds": [
+        "S02-checklist-incomplete",
+        "S06-server-time"
+      ]
+    },
+    {
+      "id": "R28",
+      "category": "封签并发",
+      "question": "逐件核对仅押运员可做，错件与缺字段被正确拒绝？",
+      "checkIds": [
+        "S03-check-permissions"
+      ]
+    },
+    {
+      "id": "R29",
+      "category": "封签并发",
+      "question": "12 件核对、异常标记与说明持久化且产生对应审计？",
+      "checkIds": [
+        "S04-check-all"
+      ]
+    },
+    {
+      "id": "R30",
+      "category": "封签并发",
+      "question": "12 件核对齐全后合法封签成功，状态 open→sealed 且仅一条 seal 审计？",
+      "checkIds": [
+        "S05-seal-success"
+      ]
+    },
+    {
+      "id": "R31",
+      "category": "封签并发",
+      "question": "封签回执、明细与审计时间取服务端时钟而非客户端？",
+      "checkIds": [
+        "S06-server-time"
+      ]
+    },
+    {
+      "id": "R32",
+      "category": "封签并发",
+      "question": "同 requestId 同载荷重试原样回放首次回执（相同 eventId/at/seq）且不增审计？",
+      "checkIds": [
+        "S07-idempotent-replay"
+      ]
+    },
+    {
+      "id": "R33",
+      "category": "封签并发",
+      "question": "同 requestId 异载荷/异操作/异箱返回 409 IDEMPOTENCY_KEY_REUSED？",
+      "checkIds": [
+        "S08-idempotent-conflict"
+      ]
+    },
+    {
+      "id": "R34",
+      "category": "封签并发",
+      "question": "封签码在全部箱的当前签与历史签中唯一？",
+      "checkIds": [
+        "S09-seal-code-used",
+        "S14-revoked-code-reuse"
+      ]
+    },
+    {
+      "id": "R35",
+      "category": "封签并发",
+      "question": "16 路不同 requestId 并发封同一箱恰有 1 个成功、15 个 409？",
+      "checkIds": [
+        "S10-concurrent-distinct"
+      ]
+    },
+    {
+      "id": "R36",
+      "category": "封签并发",
+      "question": "16 路相同 requestId 并发封同一箱全部得到同一回执且只写一次？",
+      "checkIds": [
+        "S11-concurrent-same"
+      ]
+    },
+    {
+      "id": "R37",
+      "category": "封签并发",
+      "question": "封签后禁止修改核对清单与重复封签？",
+      "checkIds": [
+        "S12-locked-after-seal"
+      ]
+    },
+    {
+      "id": "R38",
+      "category": "封签并发",
+      "question": "启封仅主管可做、理由必填、旧签进 revokedSeals 且审计留痕？",
+      "checkIds": [
+        "S13-unseal"
+      ]
+    },
+    {
+      "id": "R39",
+      "category": "封签并发",
+      "question": "已注销的旧封签码不能再次使用，新码重新封签成功？",
+      "checkIds": [
+        "S14-revoked-code-reuse"
+      ]
+    },
+    {
+      "id": "R40",
+      "category": "差异审计",
+      "question": "仅 11 件到达一致时箱保持 sealed 且不得提前签收？",
+      "checkIds": [
+        "D01-arrival-partial"
+      ]
+    },
+    {
+      "id": "R41",
+      "category": "差异审计",
+      "question": "12 件全部到达一致后箱自动变为 received？",
+      "checkIds": [
+        "D02-arrival-complete"
+      ]
+    },
+    {
+      "id": "R42",
+      "category": "差异审计",
+      "question": "received/returned 终态拒绝到达、扫码、核对、封签、启封、备注等写操作？",
+      "checkIds": [
+        "D03-terminal-state"
+      ]
+    },
+    {
+      "id": "R43",
+      "category": "差异审计",
+      "question": "扫码不符令整箱 pending_review 并生成 seal_mismatch 差异，不得记为到达一致？",
+      "checkIds": [
+        "D04-scan-mismatch"
+      ]
+    },
+    {
+      "id": "R44",
+      "category": "差异审计",
+      "question": "扫码一致只写 scan_checked 审计、不改变状态？",
+      "checkIds": [
+        "D06-scan-match"
+      ]
+    },
+    {
+      "id": "R45",
+      "category": "差异审计",
+      "question": "单件差异令整箱冻结 pending_review 并生成 item 差异？",
+      "checkIds": [
+        "D07-discrepancy-freeze"
+      ]
+    },
+    {
+      "id": "R46",
+      "category": "差异审计",
+      "question": "冻结箱的 arrival/scan/check/seal/unseal/note 全部 409？",
+      "checkIds": [
+        "D07-discrepancy-freeze"
+      ]
+    },
+    {
+      "id": "R47",
+      "category": "差异审计",
+      "question": "一箱冻结不连坐，其他已封箱可独立完成 12 件签收？",
+      "checkIds": [
+        "D08-isolation-receive"
+      ]
+    },
+    {
+      "id": "R48",
+      "category": "差异审计",
+      "question": "差异复核仅主管可做且理由必填？",
+      "checkIds": [
+        "D05-review-release"
+      ]
+    },
+    {
+      "id": "R49",
+      "category": "差异审计",
+      "question": "复核 decision=release → 箱 received？",
+      "checkIds": [
+        "D05-review-release"
+      ]
+    },
+    {
+      "id": "R50",
+      "category": "差异审计",
+      "question": "复核 decision=return → 箱 returned？",
+      "checkIds": [
+        "D09-review-return"
+      ]
+    },
+    {
+      "id": "R51",
+      "category": "差异审计",
+      "question": "差异结案记录（decision/resolvedBy/resolvedAt/reason）完整且不可重复处置？",
+      "checkIds": [
+        "D05-review-release",
+        "D09-review-return"
+      ]
+    },
+    {
+      "id": "R52",
+      "category": "差异审计",
+      "question": "审计 seq 每箱从 1 连续递增，字段与 data 符合契约？",
+      "checkIds": [
+        "D10-audit-seq"
+      ]
+    },
+    {
+      "id": "R53",
+      "category": "差异审计",
+      "question": "审计只增且不存在修改/删除审计的接口？",
+      "checkIds": [
+        "D11-audit-immutable"
+      ]
+    },
+    {
+      "id": "R54",
+      "category": "差异审计",
+      "question": "幂等重放、重复读取与刷新不增加审计记录？",
+      "checkIds": [
+        "D13-replay-after-state",
+        "D14-audit-reload-no-add"
+      ]
+    },
+    {
+      "id": "R55",
+      "category": "差异审计",
+      "question": "审计 CSV 含全部事件、按箱代码和 seq 排序，且仅主管可导出？",
+      "checkIds": [
+        "D12-audit-csv"
+      ]
+    },
+    {
+      "id": "R56",
+      "category": "性能与过程",
+      "question": "Chromium 预热后，从登录到主界面可交互不超过 2500 毫秒？",
+      "checkIds": [
+        "P01-first-interactive"
+      ]
+    },
+    {
+      "id": "R57",
+      "category": "性能与过程",
+      "question": "verifier 为黑盒实现：不导入参考解或初始工程源码，仅通过 HTTP 与浏览器判分？",
+      "checkIds": [
+        "M01-independence"
+      ]
+    },
+    {
+      "id": "R58",
+      "category": "性能与过程",
+      "question": "本 rubric 对应的全部功能、回归与交互检查均通过？",
+      "checkIds": "ALL"
+    }
+  ]
+}

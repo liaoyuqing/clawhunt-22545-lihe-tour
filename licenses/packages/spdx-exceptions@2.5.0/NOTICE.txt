@@ -1,0 +1,3 @@
+Package: spdx-exceptions@2.5.0
+Declared license: CC-BY-3.0
+License text not shipped in the npm package; see the package repository for full text.

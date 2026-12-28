@@ -1,0 +1,3 @@
+Package: @polka/url@1.0.0-next.29
+Declared license: MIT
+License text not shipped in the npm package; see the package repository for full text.

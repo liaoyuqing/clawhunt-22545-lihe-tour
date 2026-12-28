@@ -1,0 +1,471 @@
+{
+  "version": "1.0.0",
+  "generatedBy": "scripts/generate-seed.mjs",
+  "tour": {
+    "id": "tour-lq-2026",
+    "name": "栎匣巡展 2026",
+    "venue": "栎匣自然史馆"
+  },
+  "users": [
+    {
+      "id": "sup-01",
+      "username": "sup-01",
+      "password": "lihe-sup-2026",
+      "name": "岑砚",
+      "role": "supervisor"
+    },
+    {
+      "id": "esc-01",
+      "username": "esc-01",
+      "password": "lihe-esc-2026",
+      "name": "祁岸",
+      "role": "escort"
+    },
+    {
+      "id": "rec-01",
+      "username": "rec-01",
+      "password": "lihe-rec-2026",
+      "name": "舒禾",
+      "role": "receiver"
+    },
+    {
+      "id": "cur-01",
+      "username": "cur-01",
+      "password": "lihe-cur-2026",
+      "name": "明栖",
+      "role": "curator"
+    }
+  ],
+  "reasonCodes": [
+    {
+      "code": "MISSING",
+      "label": "缺失"
+    },
+    {
+      "code": "DAMAGED",
+      "label": "破损"
+    },
+    {
+      "code": "WRONG_ITEM",
+      "label": "错件"
+    },
+    {
+      "code": "QTY_DIFF",
+      "label": "数量不符"
+    },
+    {
+      "code": "SEAL_TORN",
+      "label": "封签破损"
+    }
+  ],
+  "boxes": [
+    {
+      "id": "box-a",
+      "code": "A",
+      "title": "甲壳与矿晶",
+      "tourId": "tour-lq-2026",
+      "items": [
+        {
+          "id": "item-a-01",
+          "code": "LQ-A-01",
+          "name": "琥珀色方解石"
+        },
+        {
+          "id": "item-a-02",
+          "code": "LQ-A-02",
+          "name": "玛瑙纹玉髓"
+        },
+        {
+          "id": "item-a-03",
+          "code": "LQ-A-03",
+          "name": "海百合灰岩"
+        },
+        {
+          "id": "item-a-04",
+          "code": "LQ-A-04",
+          "name": "方铅矿晶簇"
+        },
+        {
+          "id": "item-a-05",
+          "code": "LQ-A-05",
+          "name": "萤石八面体"
+        },
+        {
+          "id": "item-a-06",
+          "code": "LQ-A-06",
+          "name": "孔雀石切片"
+        },
+        {
+          "id": "item-a-07",
+          "code": "LQ-A-07",
+          "name": "黄铁矿立方体"
+        },
+        {
+          "id": "item-a-08",
+          "code": "LQ-A-08",
+          "name": "菱锰矿脉"
+        },
+        {
+          "id": "item-a-09",
+          "code": "LQ-A-09",
+          "name": "磁铁矿砂"
+        },
+        {
+          "id": "item-a-10",
+          "code": "LQ-A-10",
+          "name": "重晶石玫瑰"
+        },
+        {
+          "id": "item-a-11",
+          "code": "LQ-A-11",
+          "name": "石英晶洞"
+        },
+        {
+          "id": "item-a-12",
+          "code": "LQ-A-12",
+          "name": "石榴石砾"
+        }
+      ]
+    },
+    {
+      "id": "box-b",
+      "code": "B",
+      "title": "羽纹与鸟巢",
+      "tourId": "tour-lq-2026",
+      "items": [
+        {
+          "id": "item-b-01",
+          "code": "LQ-B-01",
+          "name": "苍鹭飞羽"
+        },
+        {
+          "id": "item-b-02",
+          "code": "LQ-B-02",
+          "name": "翠鸟背羽"
+        },
+        {
+          "id": "item-b-03",
+          "code": "LQ-B-03",
+          "name": "猫头鹰绒羽"
+        },
+        {
+          "id": "item-b-04",
+          "code": "LQ-B-04",
+          "name": "雁列翼羽"
+        },
+        {
+          "id": "item-b-05",
+          "code": "LQ-B-05",
+          "name": "啄木鸟尾羽"
+        },
+        {
+          "id": "item-b-06",
+          "code": "LQ-B-06",
+          "name": "织雀巢囊"
+        },
+        {
+          "id": "item-b-07",
+          "code": "LQ-B-07",
+          "name": "蜂鸟巢杯"
+        },
+        {
+          "id": "item-b-08",
+          "code": "LQ-B-08",
+          "name": "喜鹊巢枝"
+        },
+        {
+          "id": "item-b-09",
+          "code": "LQ-B-09",
+          "name": "鸊鷉巢垫"
+        },
+        {
+          "id": "item-b-10",
+          "code": "LQ-B-10",
+          "name": "雨燕巢胶"
+        },
+        {
+          "id": "item-b-11",
+          "code": "LQ-B-11",
+          "name": "白头鹎羽"
+        },
+        {
+          "id": "item-b-12",
+          "code": "LQ-B-12",
+          "name": "雉尾羽"
+        }
+      ]
+    },
+    {
+      "id": "box-c",
+      "code": "C",
+      "title": "苔藓与蕨叶",
+      "tourId": "tour-lq-2026",
+      "items": [
+        {
+          "id": "item-c-01",
+          "code": "LQ-C-01",
+          "name": "泥炭藓丛"
+        },
+        {
+          "id": "item-c-02",
+          "code": "LQ-C-02",
+          "name": "墙藓垫"
+        },
+        {
+          "id": "item-c-03",
+          "code": "LQ-C-03",
+          "name": "白发藓枝"
+        },
+        {
+          "id": "item-c-04",
+          "code": "LQ-C-04",
+          "name": "凤尾藓叶"
+        },
+        {
+          "id": "item-c-05",
+          "code": "LQ-C-05",
+          "name": "提灯藓伞"
+        },
+        {
+          "id": "item-c-06",
+          "code": "LQ-C-06",
+          "name": "羽藓羽片"
+        },
+        {
+          "id": "item-c-07",
+          "code": "LQ-C-07",
+          "name": "铁线蕨羽片"
+        },
+        {
+          "id": "item-c-08",
+          "code": "LQ-C-08",
+          "name": "肾蕨孢子囊"
+        },
+        {
+          "id": "item-c-09",
+          "code": "LQ-C-09",
+          "name": "石韦叶"
+        },
+        {
+          "id": "item-c-10",
+          "code": "LQ-C-10",
+          "name": "木贼节茎"
+        },
+        {
+          "id": "item-c-11",
+          "code": "LQ-C-11",
+          "name": "卷柏枝"
+        },
+        {
+          "id": "item-c-12",
+          "code": "LQ-C-12",
+          "name": "桫椤叶脉"
+        }
+      ]
+    },
+    {
+      "id": "box-d",
+      "code": "D",
+      "title": "昆虫与琥珀",
+      "tourId": "tour-lq-2026",
+      "items": [
+        {
+          "id": "item-d-01",
+          "code": "LQ-D-01",
+          "name": "蓝闪蝶翅"
+        },
+        {
+          "id": "item-d-02",
+          "code": "LQ-D-02",
+          "name": "金龟鞘翅"
+        },
+        {
+          "id": "item-d-03",
+          "code": "LQ-D-03",
+          "name": "蝉蜕壳"
+        },
+        {
+          "id": "item-d-04",
+          "code": "LQ-D-04",
+          "name": "蜻蜓翅膜"
+        },
+        {
+          "id": "item-d-05",
+          "code": "LQ-D-05",
+          "name": "螳螂前足"
+        },
+        {
+          "id": "item-d-06",
+          "code": "LQ-D-06",
+          "name": "蚁巢琥珀"
+        },
+        {
+          "id": "item-d-07",
+          "code": "LQ-D-07",
+          "name": "蜂胶琥珀"
+        },
+        {
+          "id": "item-d-08",
+          "code": "LQ-D-08",
+          "name": "树脂包裹蚊"
+        },
+        {
+          "id": "item-d-09",
+          "code": "LQ-D-09",
+          "name": "树脂包裹花"
+        },
+        {
+          "id": "item-d-10",
+          "code": "LQ-D-10",
+          "name": "螽斯后足"
+        },
+        {
+          "id": "item-d-11",
+          "code": "LQ-D-11",
+          "name": "萤火虫甲壳"
+        },
+        {
+          "id": "item-d-12",
+          "code": "LQ-D-12",
+          "name": "天牛触角"
+        }
+      ]
+    },
+    {
+      "id": "box-e",
+      "code": "E",
+      "title": "岩芯与化石",
+      "tourId": "tour-lq-2026",
+      "items": [
+        {
+          "id": "item-e-01",
+          "code": "LQ-E-01",
+          "name": "三叶虫尾甲"
+        },
+        {
+          "id": "item-e-02",
+          "code": "LQ-E-02",
+          "name": "菊石缝合线"
+        },
+        {
+          "id": "item-e-03",
+          "code": "LQ-E-03",
+          "name": "腕足贝壳"
+        },
+        {
+          "id": "item-e-04",
+          "code": "LQ-E-04",
+          "name": "海百合茎节"
+        },
+        {
+          "id": "item-e-05",
+          "code": "LQ-E-05",
+          "name": "珊瑚群体切片"
+        },
+        {
+          "id": "item-e-06",
+          "code": "LQ-E-06",
+          "name": "页岩鱼鳞"
+        },
+        {
+          "id": "item-e-07",
+          "code": "LQ-E-07",
+          "name": "硅化木年轮"
+        },
+        {
+          "id": "item-e-08",
+          "code": "LQ-E-08",
+          "name": "玄武岩岩芯"
+        },
+        {
+          "id": "item-e-09",
+          "code": "LQ-E-09",
+          "name": "花岗岩岩芯"
+        },
+        {
+          "id": "item-e-10",
+          "code": "LQ-E-10",
+          "name": "片麻岩岩芯"
+        },
+        {
+          "id": "item-e-11",
+          "code": "LQ-E-11",
+          "name": "石灰岩岩芯"
+        },
+        {
+          "id": "item-e-12",
+          "code": "LQ-E-12",
+          "name": "石膏晶簇"
+        }
+      ]
+    },
+    {
+      "id": "box-f",
+      "code": "F",
+      "title": "种子与果实",
+      "tourId": "tour-lq-2026",
+      "items": [
+        {
+          "id": "item-f-01",
+          "code": "LQ-F-01",
+          "name": "银杏种核"
+        },
+        {
+          "id": "item-f-02",
+          "code": "LQ-F-02",
+          "name": "松籽翅果"
+        },
+        {
+          "id": "item-f-03",
+          "code": "LQ-F-03",
+          "name": "枫香果序"
+        },
+        {
+          "id": "item-f-04",
+          "code": "LQ-F-04",
+          "name": "橡实壳斗"
+        },
+        {
+          "id": "item-f-05",
+          "code": "LQ-F-05",
+          "name": "莲蓬坚果"
+        },
+        {
+          "id": "item-f-06",
+          "code": "LQ-F-06",
+          "name": "豆荚种子"
+        },
+        {
+          "id": "item-f-07",
+          "code": "LQ-F-07",
+          "name": "蒺藜分果"
+        },
+        {
+          "id": "item-f-08",
+          "code": "LQ-F-08",
+          "name": "苍耳果苞"
+        },
+        {
+          "id": "item-f-09",
+          "code": "LQ-F-09",
+          "name": "槭树翅果"
+        },
+        {
+          "id": "item-f-10",
+          "code": "LQ-F-10",
+          "name": "柏木球果"
+        },
+        {
+          "id": "item-f-11",
+          "code": "LQ-F-11",
+          "name": "梧桐蓇葖"
+        },
+        {
+          "id": "item-f-12",
+          "code": "LQ-F-12",
+          "name": "樟树浆果核"
+        }
+      ]
+    }
+  ]
+}

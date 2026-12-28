@@ -1,0 +1,23 @@
+node_modules/
+.svelte-kit/
+build/
+dist/
+.data/
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+*.log.tmp
+tmp/
+.probe/
+verifier/opposition/work/
+# 本机输入法/系统缓存的杂散文件（不属于工程）
+%SystemDrive%/
+*.config
+*.stat
+*image.*.db
+sgim_punc.bin
+inputstat.dat

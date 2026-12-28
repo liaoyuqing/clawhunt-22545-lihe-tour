@@ -1,0 +1,3 @@
+Package: is-reference@3.0.3
+Declared license: MIT
+License text not shipped in the npm package; see the package repository for full text.

@@ -1,0 +1,1081 @@
+{
+  "generatedAt": "2026-12-28T12:19:37.121Z",
+  "startedAt": "2026-12-28T12:18:56.437Z",
+  "tool": "lihe-tour-verifier",
+  "mode": "full",
+  "node": "v22.22.2",
+  "platform": "win32 x64",
+  "app": "E:\\AI接单\\Clawhunt-5\\delivery\\work\\22545\\repo\\reference-solution",
+  "apiApp": "E:\\AI接单\\Clawhunt-5\\delivery\\work\\22545\\repo\\verifier\\opposition\\alt-command-ledger",
+  "basePort": 19400,
+  "soakSeconds": 0,
+  "summary": {
+    "total": 52,
+    "passed": 52,
+    "failed": 0,
+    "ok": true
+  },
+  "rubric": {
+    "total": 58,
+    "passed": 58,
+    "allYes": true,
+    "items": [
+      {
+        "id": "R01",
+        "category": "旧功能回归",
+        "question": "四个合成角色均可用正确口令登录，错误口令与未知账号返回 401？",
+        "checkIds": [
+          "L01-login"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R02",
+        "category": "旧功能回归",
+        "question": "退出登录后旧会话立即失效？",
+        "checkIds": [
+          "L02-logout"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R03",
+        "category": "旧功能回归",
+        "question": "箱件摘要返回 6 箱、每箱 itemCount=12 且初始计数正确？",
+        "checkIds": [
+          "L03-box-summaries"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R04",
+        "category": "旧功能回归",
+        "question": "按展览、状态、关键字及其组合筛选由服务端正确执行？",
+        "checkIds": [
+          "L04-server-filters"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R05",
+        "category": "旧功能回归",
+        "question": "单箱明细返回 12 件且件 id/件码/名称均唯一？",
+        "checkIds": [
+          "L05-box-detail"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R06",
+        "category": "旧功能回归",
+        "question": "点交备注可保存、可按备注检索且写入 note_updated 审计？",
+        "checkIds": [
+          "L06-note"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R07",
+        "category": "旧功能回归",
+        "question": "主管可导出完整 72 件 CSV（73 行）且列头与排序正确？",
+        "checkIds": [
+          "L07-export-csv",
+          "C14-ui-legacy-export"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R08",
+        "category": "旧功能回归",
+        "question": "策展人只读，所有写命令与两个导出均被服务端拒绝？",
+        "checkIds": [
+          "L08-curator-readonly"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R09",
+        "category": "跨端适配",
+        "question": "箱件摘要响应不含 items 明细，明细按单箱按需读取（修复整表拉取）？",
+        "checkIds": [
+          "C01-summary-no-items"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R10",
+        "category": "跨端适配",
+        "question": "角色权限在服务端强制，界面隐藏按钮不能替代鉴权？",
+        "checkIds": [
+          "C02-role-matrix"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R11",
+        "category": "跨端适配",
+        "question": "主管桌面 1440 视口无横向溢出？",
+        "checkIds": [
+          "C03-ui-desktop"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R12",
+        "category": "跨端适配",
+        "question": "主管桌面具备筛选、箱列表、明细、审计与导出入口？",
+        "checkIds": [
+          "C03-ui-desktop"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R13",
+        "category": "跨端适配",
+        "question": "押运员平板 768×1024 无横向溢出？",
+        "checkIds": [
+          "C04-ui-tablet-768"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R14",
+        "category": "跨端适配",
+        "question": "押运员在 768 平板界面可完成 12 件核对并成功封签？",
+        "checkIds": [
+          "C05-ui-tablet-functional"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R15",
+        "category": "跨端适配",
+        "question": "押运员平板 1024×768 无横向溢出且封签后输入锁定？",
+        "checkIds": [
+          "C06-ui-tablet-1024"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R16",
+        "category": "跨端适配",
+        "question": "接收员手机 360 宽无横向溢出？",
+        "checkIds": [
+          "C07-ui-phone-360"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R17",
+        "category": "跨端适配",
+        "question": "接收员手机 390 宽无横向溢出？",
+        "checkIds": [
+          "C08-ui-phone-390"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R18",
+        "category": "跨端适配",
+        "question": "接收员手机 430 宽无横向溢出？",
+        "checkIds": [
+          "C09-ui-phone-430"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R19",
+        "category": "跨端适配",
+        "question": "三端可见交互控件均不小于 44×44 CSS 像素？",
+        "checkIds": [
+          "C03-ui-desktop",
+          "C04-ui-tablet-768",
+          "C06-ui-tablet-1024",
+          "C07-ui-phone-360",
+          "C08-ui-phone-390",
+          "C09-ui-phone-430"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R20",
+        "category": "跨端适配",
+        "question": "接收员在手机界面可扫码、登记到达一致、标差异并看到整箱冻结？",
+        "checkIds": [
+          "C10-ui-phone-flow"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R21",
+        "category": "跨端适配",
+        "question": "主管在 1440 桌面可并排看到装箱核对、封签、到达差异三块信息？",
+        "checkIds": [
+          "C11-ui-review"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R22",
+        "category": "跨端适配",
+        "question": "表单控件均有 label，toast 有 aria-live，状态有文字，键盘焦点可见且可操作？",
+        "checkIds": [
+          "C12-ui-a11y"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R23",
+        "category": "跨端适配",
+        "question": "旧版展览/状态/关键字筛选与备注在界面保留，刷新后备注仍在？",
+        "checkIds": [
+          "C13-ui-legacy-filter-note"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R24",
+        "category": "跨端适配",
+        "question": "界面「导出 CSV」下载的文件包含完整 72 件（73 行）？",
+        "checkIds": [
+          "C14-ui-legacy-export"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R25",
+        "category": "封签并发",
+        "question": "封签码格式非法或缺失时返回 400 INVALID_SEAL_CODE？",
+        "checkIds": [
+          "S01-seal-format"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R26",
+        "category": "封签并发",
+        "question": "0 件或未满 12 件核对时封签被 409 CHECKLIST_INCOMPLETE 拒绝？",
+        "checkIds": [
+          "S02-checklist-incomplete"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R27",
+        "category": "封签并发",
+        "question": "客户端伪造的 items/checkedItems/sealedAt 被服务端忽略？",
+        "checkIds": [
+          "S02-checklist-incomplete",
+          "S06-server-time"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R28",
+        "category": "封签并发",
+        "question": "逐件核对仅押运员可做，错件与缺字段被正确拒绝？",
+        "checkIds": [
+          "S03-check-permissions"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R29",
+        "category": "封签并发",
+        "question": "12 件核对、异常标记与说明持久化且产生对应审计？",
+        "checkIds": [
+          "S04-check-all"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R30",
+        "category": "封签并发",
+        "question": "12 件核对齐全后合法封签成功，状态 open→sealed 且仅一条 seal 审计？",
+        "checkIds": [
+          "S05-seal-success"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R31",
+        "category": "封签并发",
+        "question": "封签回执、明细与审计时间取服务端时钟而非客户端？",
+        "checkIds": [
+          "S06-server-time"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R32",
+        "category": "封签并发",
+        "question": "同 requestId 同载荷重试原样回放首次回执（相同 eventId/at/seq）且不增审计？",
+        "checkIds": [
+          "S07-idempotent-replay"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R33",
+        "category": "封签并发",
+        "question": "同 requestId 异载荷/异操作/异箱返回 409 IDEMPOTENCY_KEY_REUSED？",
+        "checkIds": [
+          "S08-idempotent-conflict"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R34",
+        "category": "封签并发",
+        "question": "封签码在全部箱的当前签与历史签中唯一？",
+        "checkIds": [
+          "S09-seal-code-used",
+          "S14-revoked-code-reuse"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R35",
+        "category": "封签并发",
+        "question": "16 路不同 requestId 并发封同一箱恰有 1 个成功、15 个 409？",
+        "checkIds": [
+          "S10-concurrent-distinct"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R36",
+        "category": "封签并发",
+        "question": "16 路相同 requestId 并发封同一箱全部得到同一回执且只写一次？",
+        "checkIds": [
+          "S11-concurrent-same"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R37",
+        "category": "封签并发",
+        "question": "封签后禁止修改核对清单与重复封签？",
+        "checkIds": [
+          "S12-locked-after-seal"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R38",
+        "category": "封签并发",
+        "question": "启封仅主管可做、理由必填、旧签进 revokedSeals 且审计留痕？",
+        "checkIds": [
+          "S13-unseal"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R39",
+        "category": "封签并发",
+        "question": "已注销的旧封签码不能再次使用，新码重新封签成功？",
+        "checkIds": [
+          "S14-revoked-code-reuse"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R40",
+        "category": "差异审计",
+        "question": "仅 11 件到达一致时箱保持 sealed 且不得提前签收？",
+        "checkIds": [
+          "D01-arrival-partial"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R41",
+        "category": "差异审计",
+        "question": "12 件全部到达一致后箱自动变为 received？",
+        "checkIds": [
+          "D02-arrival-complete"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R42",
+        "category": "差异审计",
+        "question": "received/returned 终态拒绝到达、扫码、核对、封签、启封、备注等写操作？",
+        "checkIds": [
+          "D03-terminal-state"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R43",
+        "category": "差异审计",
+        "question": "扫码不符令整箱 pending_review 并生成 seal_mismatch 差异，不得记为到达一致？",
+        "checkIds": [
+          "D04-scan-mismatch"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R44",
+        "category": "差异审计",
+        "question": "扫码一致只写 scan_checked 审计、不改变状态？",
+        "checkIds": [
+          "D06-scan-match"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R45",
+        "category": "差异审计",
+        "question": "单件差异令整箱冻结 pending_review 并生成 item 差异？",
+        "checkIds": [
+          "D07-discrepancy-freeze"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R46",
+        "category": "差异审计",
+        "question": "冻结箱的 arrival/scan/check/seal/unseal/note 全部 409？",
+        "checkIds": [
+          "D07-discrepancy-freeze"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R47",
+        "category": "差异审计",
+        "question": "一箱冻结不连坐，其他已封箱可独立完成 12 件签收？",
+        "checkIds": [
+          "D08-isolation-receive"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R48",
+        "category": "差异审计",
+        "question": "差异复核仅主管可做且理由必填？",
+        "checkIds": [
+          "D05-review-release"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R49",
+        "category": "差异审计",
+        "question": "复核 decision=release → 箱 received？",
+        "checkIds": [
+          "D05-review-release"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R50",
+        "category": "差异审计",
+        "question": "复核 decision=return → 箱 returned？",
+        "checkIds": [
+          "D09-review-return"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R51",
+        "category": "差异审计",
+        "question": "差异结案记录（decision/resolvedBy/resolvedAt/reason）完整且不可重复处置？",
+        "checkIds": [
+          "D05-review-release",
+          "D09-review-return"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R52",
+        "category": "差异审计",
+        "question": "审计 seq 每箱从 1 连续递增，字段与 data 符合契约？",
+        "checkIds": [
+          "D10-audit-seq"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R53",
+        "category": "差异审计",
+        "question": "审计只增且不存在修改/删除审计的接口？",
+        "checkIds": [
+          "D11-audit-immutable"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R54",
+        "category": "差异审计",
+        "question": "幂等重放、重复读取与刷新不增加审计记录？",
+        "checkIds": [
+          "D13-replay-after-state",
+          "D14-audit-reload-no-add"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R55",
+        "category": "差异审计",
+        "question": "审计 CSV 含全部事件、按箱代码和 seq 排序，且仅主管可导出？",
+        "checkIds": [
+          "D12-audit-csv"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R56",
+        "category": "性能与过程",
+        "question": "Chromium 预热后，从登录到主界面可交互不超过 2500 毫秒？",
+        "checkIds": [
+          "P01-first-interactive"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R57",
+        "category": "性能与过程",
+        "question": "verifier 为黑盒实现：不导入参考解或初始工程源码，仅通过 HTTP 与浏览器判分？",
+        "checkIds": [
+          "M01-independence"
+        ],
+        "yes": true
+      },
+      {
+        "id": "R58",
+        "category": "性能与过程",
+        "question": "本 rubric 对应的全部功能、回归与交互检查均通过？",
+        "checkIds": [
+          "M01-independence",
+          "L01-login",
+          "L02-logout",
+          "L03-box-summaries",
+          "L04-server-filters",
+          "L05-box-detail",
+          "L06-note",
+          "L07-export-csv",
+          "L08-curator-readonly",
+          "C01-summary-no-items",
+          "C02-role-matrix",
+          "S01-seal-format",
+          "S02-checklist-incomplete",
+          "S03-check-permissions",
+          "S04-check-all",
+          "S05-seal-success",
+          "S06-server-time",
+          "S07-idempotent-replay",
+          "S08-idempotent-conflict",
+          "S09-seal-code-used",
+          "S10-concurrent-distinct",
+          "S11-concurrent-same",
+          "S12-locked-after-seal",
+          "S13-unseal",
+          "S14-revoked-code-reuse",
+          "D01-arrival-partial",
+          "D02-arrival-complete",
+          "D03-terminal-state",
+          "D04-scan-mismatch",
+          "D05-review-release",
+          "D06-scan-match",
+          "D07-discrepancy-freeze",
+          "D08-isolation-receive",
+          "D09-review-return",
+          "D10-audit-seq",
+          "D11-audit-immutable",
+          "D12-audit-csv",
+          "D13-replay-after-state",
+          "D14-audit-reload-no-add",
+          "P01-first-interactive",
+          "C03-ui-desktop",
+          "C04-ui-tablet-768",
+          "C05-ui-tablet-functional",
+          "C06-ui-tablet-1024",
+          "C07-ui-phone-360",
+          "C08-ui-phone-390",
+          "C09-ui-phone-430",
+          "C10-ui-phone-flow",
+          "C11-ui-review",
+          "C12-ui-a11y",
+          "C13-ui-legacy-filter-note",
+          "C14-ui-legacy-export"
+        ],
+        "yes": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "M01-independence",
+      "name": "verifier 不导入参考解/旧版源码，仅黑盒观察",
+      "area": "M01",
+      "pass": true,
+      "detail": "仅 HTTP + Playwright + 文件系统；未 import 任何应用源码",
+      "ms": 2,
+      "at": "2026-12-28T12:19:08.728Z"
+    },
+    {
+      "id": "L01-login",
+      "name": "四角色合成账号登录成功，错误口令 401",
+      "area": "L01",
+      "pass": true,
+      "detail": "4 角色登录 200；错口令/未知账号 401；未带会话 401",
+      "ms": 57,
+      "at": "2026-12-28T12:19:08.785Z"
+    },
+    {
+      "id": "L02-logout",
+      "name": "退出后会话立即失效",
+      "area": "L02",
+      "pass": true,
+      "detail": "logout 200 → 旧 token 的 /me 与 /boxes 均 401",
+      "ms": 38,
+      "at": "2026-12-28T12:19:08.824Z"
+    },
+    {
+      "id": "L03-box-summaries",
+      "name": "摘要接口返回 6 箱、每箱 12 件计数且不含明细",
+      "area": "L03",
+      "pass": true,
+      "detail": "boxes=6，均 open、itemCount=12、counts 初始全零/待登记 12、无明细字段",
+      "ms": 27,
+      "at": "2026-12-28T12:19:08.851Z"
+    },
+    {
+      "id": "L04-server-filters",
+      "name": "展览/状态/关键字筛选在服务端生效",
+      "area": "L04",
+      "pass": true,
+      "detail": "tour/q/status 与组合筛选结果正确；非法 status → 400",
+      "ms": 44,
+      "at": "2026-12-28T12:19:08.895Z"
+    },
+    {
+      "id": "L05-box-detail",
+      "name": "单箱明细返回 12 件且件码/名称唯一",
+      "area": "L05",
+      "pass": true,
+      "detail": "box-a/box-f 各 12 件且唯一；初始 check=false/arrival=pending；未知箱 404",
+      "ms": 20,
+      "at": "2026-12-28T12:19:08.915Z"
+    },
+    {
+      "id": "L06-note",
+      "name": "备注保存、检索与审计保留；非法角色拒绝",
+      "area": "L06",
+      "pass": true,
+      "detail": "备注写入 200、可检索、审计 1 条 note_updated；receiver/curator 403 且不增审计",
+      "ms": 45,
+      "at": "2026-12-28T12:19:08.961Z"
+    },
+    {
+      "id": "L07-export-csv",
+      "name": "主管导出完整 72 行 CSV；其他角色 403",
+      "area": "L07",
+      "pass": true,
+      "detail": "CSV 73 行 = 表头 + 72 项，列头/排序正确；非主管 403；未知 tour 仅表头",
+      "ms": 31,
+      "at": "2026-12-28T12:19:08.993Z"
+    },
+    {
+      "id": "L08-curator-readonly",
+      "name": "策展人可读、全部写接口与导出 403",
+      "area": "L08",
+      "pass": true,
+      "detail": "策展人读取 200；7 类写命令与 2 个导出均 403",
+      "ms": 65,
+      "at": "2026-12-28T12:19:09.059Z"
+    },
+    {
+      "id": "C01-summary-no-items",
+      "name": "摘要不含明细，单箱明细按需获取",
+      "area": "C01",
+      "pass": true,
+      "detail": "摘要 1239 字节不含 items/件码；明细 2749 字节含 12 件",
+      "ms": 8,
+      "at": "2026-12-28T12:19:09.067Z"
+    },
+    {
+      "id": "C02-role-matrix",
+      "name": "服务端角色矩阵：越权写一律 403",
+      "area": "C02",
+      "pass": true,
+      "detail": "receiver/escort/supervisor 12 组越权均 403；读取正常",
+      "ms": 61,
+      "at": "2026-12-28T12:19:09.129Z"
+    },
+    {
+      "id": "S01-seal-format",
+      "name": "封签码格式非法 400（先于清单/状态校验）",
+      "area": "S01",
+      "pass": true,
+      "detail": "非法格式/缺字段均 400 INVALID_SEAL_CODE，状态与审计不变",
+      "ms": 29,
+      "at": "2026-12-28T12:19:09.158Z"
+    },
+    {
+      "id": "S02-checklist-incomplete",
+      "name": "12 件未全部核对不得封签，伪造清单无效",
+      "area": "S02",
+      "pass": true,
+      "detail": "0 件/1 件时封签均 409；伪造 items/checkedItems/sealedAt 被忽略；审计=2",
+      "ms": 29,
+      "at": "2026-12-28T12:19:09.188Z"
+    },
+    {
+      "id": "S03-check-permissions",
+      "name": "逐件核对仅押运员，非法件/字段拒绝且不写审计",
+      "area": "S03",
+      "pass": true,
+      "detail": "非押运员 403；错件 404；缺字段 400；审计保持 2",
+      "ms": 34,
+      "at": "2026-12-28T12:19:09.222Z"
+    },
+    {
+      "id": "S04-check-all",
+      "name": "押运员逐件核对 12 件并标异常",
+      "area": "S04",
+      "pass": true,
+      "detail": "12 件 checked、1 件异常；审计 14 条（note 1 + item_checked 13）",
+      "ms": 98,
+      "at": "2026-12-28T12:19:09.319Z"
+    },
+    {
+      "id": "S05-seal-success",
+      "name": "合法封签成功：状态 open→sealed + 一条 seal 审计",
+      "area": "S05",
+      "pass": true,
+      "detail": "sealed，回执 seq=15、at=2026-12-28T12:19:09.324Z，审计 15 条且 seal data 完整",
+      "ms": 17,
+      "at": "2026-12-28T12:19:09.337Z"
+    },
+    {
+      "id": "S06-server-time",
+      "name": "封签时间取服务端时钟，客户端 sealedAt 被忽略",
+      "area": "S06",
+      "pass": true,
+      "detail": "回执/明细/审计三处 at 相同且为当前时间（伪造 2000 年值被忽略）",
+      "ms": 11,
+      "at": "2026-12-28T12:19:09.348Z"
+    },
+    {
+      "id": "S07-idempotent-replay",
+      "name": "同 requestId 同载荷重试原样回放首次回执且不增审计",
+      "area": "S07",
+      "pass": true,
+      "detail": "重放响应逐字段一致（seq=15），审计仍 15 条",
+      "ms": 19,
+      "at": "2026-12-28T12:19:09.367Z"
+    },
+    {
+      "id": "S08-idempotent-conflict",
+      "name": "同 requestId 异载荷/异操作/异箱一律 409 且不执行",
+      "area": "S08",
+      "pass": true,
+      "detail": "异签码/异操作/异箱复用 requestId 均 409 IDEMPOTENCY_KEY_REUSED；新键重封仍 409 INVALID_STATE",
+      "ms": 35,
+      "at": "2026-12-28T12:19:09.401Z"
+    },
+    {
+      "id": "S09-seal-code-used",
+      "name": "封签码跨箱唯一；核对全部后合法封签 B 箱",
+      "area": "S09",
+      "pass": true,
+      "detail": "复用 A 箱签码 409 SEAL_CODE_USED；新码封 B 成功（seq=13）",
+      "ms": 214,
+      "at": "2026-12-28T12:19:09.615Z"
+    },
+    {
+      "id": "S10-concurrent-distinct",
+      "name": "16 路不同 requestId 并发封同一箱恰 1 成功",
+      "area": "S10",
+      "pass": true,
+      "detail": "16 并发：1×200 + 15×409 INVALID_STATE；仅 1 条 seal 审计，胜出签码 SEAL-C-2026-0001",
+      "ms": 210,
+      "at": "2026-12-28T12:19:09.826Z"
+    },
+    {
+      "id": "S11-concurrent-same",
+      "name": "16 路同 requestId 并发封同一箱：全部同回执且只封一次",
+      "area": "S11",
+      "pass": true,
+      "detail": "16 路均 200、回执完全一致；D 审计 13 条、seal 仅 1 条",
+      "ms": 120,
+      "at": "2026-12-28T12:19:09.946Z"
+    },
+    {
+      "id": "S12-locked-after-seal",
+      "name": "封签后禁改清单与重复封签",
+      "area": "S12",
+      "pass": true,
+      "detail": "封签后 check/再次 seal 均 409 INVALID_STATE，清单与审计不变",
+      "ms": 20,
+      "at": "2026-12-28T12:19:09.966Z"
+    },
+    {
+      "id": "S13-unseal",
+      "name": "启封仅主管、理由必填、旧签入 revokedSeals",
+      "area": "S13",
+      "pass": true,
+      "detail": "escort/receiver 403；空理由 400；主管启封成功 seq=14、旧签进 revokedSeals；重放一致",
+      "ms": 131,
+      "at": "2026-12-28T12:19:10.097Z"
+    },
+    {
+      "id": "S14-revoked-code-reuse",
+      "name": "已注销旧签码不可复用，新签码可重新封签",
+      "area": "S14",
+      "pass": true,
+      "detail": "旧码 409 SEAL_CODE_USED；新码封签成功，revokedSeals 留痕",
+      "ms": 22,
+      "at": "2026-12-28T12:19:10.119Z"
+    },
+    {
+      "id": "D01-arrival-partial",
+      "name": "仅部分件到达一致时箱保持 sealed，不得提前签收",
+      "area": "D01",
+      "pass": true,
+      "detail": "前 11 件到达一致：箱仍 sealed、pending=1、审计 +11（未提前签收）",
+      "ms": 76,
+      "at": "2026-12-28T12:19:10.195Z"
+    },
+    {
+      "id": "D02-arrival-complete",
+      "name": "参数校验正确；第 12 件到达后箱自动 received",
+      "area": "D02",
+      "pass": true,
+      "detail": "未知件/错箱件 404、非法 result 400、非法差异码 400、open 箱 409；第 12 件后 A=received 且 seq 连续",
+      "ms": 53,
+      "at": "2026-12-28T12:19:10.249Z"
+    },
+    {
+      "id": "D03-terminal-state",
+      "name": "received/returned 终态拒绝后续写操作",
+      "area": "D03",
+      "pass": true,
+      "detail": "received 后 arrival/scan/check/seal/unseal/note 全部 409 INVALID_STATE，审计不增",
+      "ms": 38,
+      "at": "2026-12-28T12:19:10.287Z"
+    },
+    {
+      "id": "D04-scan-mismatch",
+      "name": "扫码不符 → 整箱 pending_review + seal_mismatch 差异 + 审计",
+      "area": "D04",
+      "pass": true,
+      "detail": "扫码不符：box-c→pending_review，差异 disc-00001（SEAL_MISMATCH），审计 scan_checked",
+      "ms": 16,
+      "at": "2026-12-28T12:19:10.303Z"
+    },
+    {
+      "id": "D05-review-release",
+      "name": "差异复核仅主管、理由必填；release → received 且仅 1 条审计",
+      "area": "D05",
+      "pass": true,
+      "detail": "非主管 403、空理由/非法决定 400；release→received，差异结案，审计仅 +1；再处置 409",
+      "ms": 92,
+      "at": "2026-12-28T12:19:10.395Z"
+    },
+    {
+      "id": "D06-scan-match",
+      "name": "扫码一致只记 scan_checked 审计，状态保持 sealed",
+      "area": "D06",
+      "pass": true,
+      "detail": "扫码一致：match=true、状态仍 sealed、无差异/到达，审计 1 条 scan_checked(match=true)",
+      "ms": 21,
+      "at": "2026-12-28T12:19:10.416Z"
+    },
+    {
+      "id": "D07-discrepancy-freeze",
+      "name": "单件差异冻结整箱；冻结后所有写命令 409",
+      "area": "D07",
+      "pass": true,
+      "detail": "单件 DAMAGED → box-d pending_review、差异 open；冻结后 6 类写命令均 409，审计仍 15",
+      "ms": 82,
+      "at": "2026-12-28T12:19:10.498Z"
+    },
+    {
+      "id": "D08-isolation-receive",
+      "name": "一箱冻结不连坐：box-b 独立完成 12 件签收",
+      "area": "D08",
+      "pass": true,
+      "detail": "D 待复核期间 B 完成 12 件到达一致→received（隔离成立）；B 审计 +12",
+      "ms": 106,
+      "at": "2026-12-28T12:19:10.604Z"
+    },
+    {
+      "id": "D09-review-return",
+      "name": "主管退回补正 → returned，后续写操作 409",
+      "area": "D09",
+      "pass": true,
+      "detail": "return→returned、差异结案；后续 arrival/二次复核 409，审计不变",
+      "ms": 36,
+      "at": "2026-12-28T12:19:10.641Z"
+    },
+    {
+      "id": "D10-audit-seq",
+      "name": "审计字段齐全、seq 连续、事件类型与 data 符合契约",
+      "area": "D10",
+      "pass": true,
+      "detail": "A=27（note1/item_checked13/seal1/arrival12），C=15，D=16；seq 1..n 连续、字段与 data 完整",
+      "ms": 18,
+      "at": "2026-12-28T12:19:10.659Z"
+    },
+    {
+      "id": "D11-audit-immutable",
+      "name": "无修改/删除审计接口；越权与非法方法不改变历史",
+      "area": "D11",
+      "pass": true,
+      "detail": "DELETE/PUT/PATCH/POST 审计路径均被拒绝（404/405/400/401/403），审计逐字节不变",
+      "ms": 55,
+      "at": "2026-12-28T12:19:10.714Z"
+    },
+    {
+      "id": "D12-audit-csv",
+      "name": "审计 CSV 覆盖全部事件、按箱代码/seq 排序且仅主管可导",
+      "area": "D12",
+      "pass": true,
+      "detail": "审计 CSV 85 事件 + 表头；A..D 箱按 seq 连续、data 均可解析；非主管 403",
+      "ms": 61,
+      "at": "2026-12-28T12:19:10.775Z"
+    },
+    {
+      "id": "D13-replay-after-state",
+      "name": "状态已变后幂等重放仍返回首次回执且不增审计",
+      "area": "D13",
+      "pass": true,
+      "detail": "A 已 received 后重放 seal、B 已重新封签后重放 unseal：均 200 且回执逐字段一致、审计不增",
+      "ms": 29,
+      "at": "2026-12-28T12:19:10.805Z"
+    },
+    {
+      "id": "D14-audit-reload-no-add",
+      "name": "重复读取/刷新不增审计、顺序稳定",
+      "area": "D14",
+      "pass": true,
+      "detail": "8 轮 detail/boxes/audit 读取后审计逐字节不变（27 条）",
+      "ms": 78,
+      "at": "2026-12-28T12:19:10.883Z"
+    },
+    {
+      "id": "P01-first-interactive",
+      "name": "Chromium 预热后登录到主界面可交互 <= 2500ms",
+      "area": "P01",
+      "pass": true,
+      "detail": "预热后登录→app-shell[data-ready] 实测 402ms（阈值 2500ms）",
+      "ms": 1597,
+      "at": "2026-12-28T12:19:12.480Z"
+    },
+    {
+      "id": "C03-ui-desktop",
+      "name": "主管桌面 1440：筛选/列表/明细/审计/导出齐全，无横溢，控件>=44",
+      "area": "C03",
+      "pass": true,
+      "detail": "1440 无溢出、控件 0 个 <44、6 箱/12 件/审计/导出可见（body 宽=1440）",
+      "ms": 1178,
+      "at": "2026-12-28T12:19:13.658Z"
+    },
+    {
+      "id": "C04-ui-tablet-768",
+      "name": "押运员平板 768×1024：无横溢、控件>=44、12 件核对与封签入口",
+      "area": "C04",
+      "pass": true,
+      "detail": "768 视口无溢出、控件 0 个 <44、12 个核对/异常入口与封签输入可见",
+      "ms": 1284,
+      "at": "2026-12-28T12:19:14.942Z"
+    },
+    {
+      "id": "C05-ui-tablet-functional",
+      "name": "押运员在 768 平板通过界面核对 12 件并封签成功",
+      "area": "C05",
+      "pass": true,
+      "detail": "768 界面逐件勾选 12 件（12×200）并封签成功：toast=封签成功、状态=已封、显示 SEAL-E-2026-0201",
+      "ms": 3260,
+      "at": "2026-12-28T12:19:18.202Z"
+    },
+    {
+      "id": "C06-ui-tablet-1024",
+      "name": "押运员平板 1024×768：无横溢、控件>=44、已封箱状态可见",
+      "area": "C06",
+      "pass": true,
+      "detail": "1024×768 无溢出、控件 0 个 <44、已封徽标/签码/12 件可见，封签入口已锁定",
+      "ms": 1811,
+      "at": "2026-12-28T12:19:20.013Z"
+    },
+    {
+      "id": "C07-ui-phone-360",
+      "name": "接收员手机 360×740：无横溢、控件>=44、扫码与逐件到达/差异入口可见",
+      "area": "C07",
+      "pass": true,
+      "detail": "360 视口无溢出、控件 0 个 <44、12 件与扫码/到达/差异控件可见",
+      "ms": 1184,
+      "at": "2026-12-28T12:19:21.198Z"
+    },
+    {
+      "id": "C08-ui-phone-390",
+      "name": "接收员手机 390×844：无横溢、控件>=44、扫码与逐件到达/差异入口可见",
+      "area": "C08",
+      "pass": true,
+      "detail": "390 视口无溢出、控件 0 个 <44、12 件与扫码/到达/差异控件可见",
+      "ms": 1468,
+      "at": "2026-12-28T12:19:22.666Z"
+    },
+    {
+      "id": "C09-ui-phone-430",
+      "name": "接收员手机 430×932：无横溢、控件>=44、扫码与逐件到达/差异入口可见",
+      "area": "C09",
+      "pass": true,
+      "detail": "430 视口无溢出、控件 0 个 <44、12 件与扫码/到达/差异控件可见",
+      "ms": 1603,
+      "at": "2026-12-28T12:19:24.269Z"
+    },
+    {
+      "id": "C10-ui-phone-flow",
+      "name": "接收员手机 390：扫码一致 → 到达一致 → 标差异冻结整箱",
+      "area": "C10",
+      "pass": true,
+      "detail": "390：扫码一致 toast、LQ-E-01 到达一致、LQ-E-02 破损差异 → 状态待复核并出现冻结提示",
+      "ms": 2462,
+      "at": "2026-12-28T12:19:26.731Z"
+    },
+    {
+      "id": "C11-ui-review",
+      "name": "主管桌面 1440 并排复核三块信息，放行签收成功",
+      "area": "C11",
+      "pass": true,
+      "detail": "1440 复核面板三列并排（装箱核对/封签/到达差异 含破损、rec-01）；填写理由放行 → 已签收",
+      "ms": 2991,
+      "at": "2026-12-28T12:19:29.722Z"
+    },
+    {
+      "id": "C12-ui-a11y",
+      "name": "可访问性：label/aria-live/焦点可见/键盘可操作/状态含文字",
+      "area": "C12",
+      "pass": true,
+      "detail": "可见控件均有 label、toast aria-live=polite、状态徽标含中文、Tab 焦点有可见轮廓、Enter 可打开箱 F",
+      "ms": 2301,
+      "at": "2026-12-28T12:19:32.023Z"
+    },
+    {
+      "id": "C13-ui-legacy-filter-note",
+      "name": "界面旧功能：筛选生效、备注保存且刷新后保留",
+      "area": "C13",
+      "pass": true,
+      "detail": "状态=待封→仅 F、关键字=羽纹→仅 B、清除→6 箱；备注保存后整页刷新仍保留",
+      "ms": 2696,
+      "at": "2026-12-28T12:19:34.720Z"
+    },
+    {
+      "id": "C14-ui-legacy-export",
+      "name": "界面导出完整 72 行 CSV（下载文件实测）",
+      "area": "C14",
+      "pass": true,
+      "detail": "浏览器下载 lihe-handover.csv：73 行（表头 + 72 件），列头与末行正确",
+      "ms": 2398,
+      "at": "2026-12-28T12:19:37.118Z"
+    }
+  ],
+  "perf": null,
+  "firstInteractiveMs": 402,
+  "infrastructureError": null
+}

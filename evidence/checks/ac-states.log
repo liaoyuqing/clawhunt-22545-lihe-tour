@@ -1,0 +1,8 @@
+# 状态与布局取证（固定字段：AC | 状态项 | 期望值 | 实测值 | 证据文件）
+AC=AC3 | 状态项=主管桌面 1440 待复核并排复核 | 期望值=review-panel 三块可见，review-grid 三列，无横向溢出 | 实测值=cols=3; innerWidth=1440; scrollWidth=1440 | 证据文件=evidence/screenshots/gold-supervisor-1440-review.png
+AC=AC3 | 状态项=押运员平板 768x1024 无溢出与触控目标 | 期望值=scrollWidth<=innerWidth 且可见控件均>=44x44 | 实测值=innerWidth=768; scrollWidth=768; smallTargets=0 | 证据文件=evidence/screenshots/gold-escort-768.png
+AC=AC3 | 状态项=押运员平板 1024x768 无溢出与触控目标 | 期望值=scrollWidth<=innerWidth 且可见控件均>=44x44 | 实测值=innerWidth=1024; scrollWidth=1024; smallTargets=0 | 证据文件=evidence/screenshots/gold-escort-1024.png
+AC=AC3 | 状态项=接收员手机 360x740 无溢出与触控目标 | 期望值=scrollWidth<=innerWidth 且可见控件均>=44x44 | 实测值=innerWidth=360; scrollWidth=360; smallTargets=0 | 证据文件=evidence/screenshots/gold-receiver-360.png
+AC=AC3 | 状态项=接收员手机 390x844 无溢出与触控目标 | 期望值=scrollWidth<=innerWidth 且可见控件均>=44x44 | 实测值=innerWidth=390; scrollWidth=390; smallTargets=0 | 证据文件=evidence/screenshots/gold-receiver-390-frozen.png
+AC=AC3 | 状态项=接收员手机 430x932 无溢出与触控目标 | 期望值=scrollWidth<=innerWidth 且可见控件均>=44x44 | 实测值=innerWidth=430; scrollWidth=430; smallTargets=0 | 证据文件=evidence/screenshots/gold-receiver-430.png
+AC=AC2/AC3 | 状态项=旧版手机 390 横向溢出缺陷 | 期望值=scrollWidth>innerWidth（待修复缺陷） | 实测值=innerWidth=390; scrollWidth=1240 | 证据文件=evidence/screenshots/legacy-390-overflow.png
