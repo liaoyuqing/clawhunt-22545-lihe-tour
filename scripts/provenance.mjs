@@ -151,7 +151,7 @@ for (const [key, info] of Object.entries(lock.packages || {})) {
   mkdirSync(targetDir, { recursive: true }); dirs += 1;
   const files = readdirSync(pkgDir).filter((f) => LICENSE_FILE_RE.test(f) && statSync(join(pkgDir, f)).isFile());
   if (files.length) {
-    for (const f of files) copyFileSync(join(pkgDir, f), join(targetDir, f));
+    for (const f of files) { const srcBuf = readFileSync(join(pkgDir, f)); const isText = !srcBuf.includes(0); writeFileSync(join(targetDir, f), isText ? Buffer.from(srcBuf.toString('utf8').replace(/\r\n/g, '\n'), 'utf8') : srcBuf); }
     copied += 1;
   } else {
     const licenses = licenseOfPackage(pkg);
