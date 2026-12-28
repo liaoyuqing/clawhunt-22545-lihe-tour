@@ -93,7 +93,7 @@ Windows 下请确保 Git 未把换行改为 CRLF：仓库 `.gitattributes` 已�
 
 2026-12-28 的干净克隆实测摘要与逐命令日志：`run-logs/clean-clone-summary.md`、`run-logs/node22-clean-*.log`（Node 22.22.2；Node 20.20.2 的构建/验证记录见 `run-logs/node20-*.log`）。
 
-复核整改后的终版干净克隆记录：`run-logs/final-clean-summary.md`、`run-logs/node22-final-clean-*.log`（测试提交短哈希 `4726278`；其后仅追加日志与溯源刷新）。
+修复 ROUND1 后的终版干净克隆记录：`run-logs/final-clean-summary.md`、`run-logs/node22-final-clean-*.log`（测试提交短哈希 `c25aba1`；克隆后第一步 `node scripts/rights-audit.mjs` 即 EXIT 0；其后仅追加日志与溯源刷新）。
 
 ## 已知差异与限制（如实）
 
